@@ -1,5 +1,10 @@
+
+import HowItWorksSection from '../components/home/HowItWorksSection'
+
 const HowItWorksPage = () => {
-  return <h1>How It Works</h1>
+  return (
+    <HowItWorksSection />
+  )
 }
 
 export default HowItWorksPage
