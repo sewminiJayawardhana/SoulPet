@@ -22,14 +22,14 @@ const AppRoutes = () => {
       <Route path="/find-my-pet" element={<FindMyPetPage />} />
       <Route path="/how-it-works" element={<HowItWorksPage />} />
       <Route path="/about" element={<AboutPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
       <Route path="/favorites" element={<FavoritesPage />} />
       <Route path="/my-applications" element={<MyApplicationsPage />} />
       <Route path="/profile" element={<ProfilePage />} />
 
-      <Route path="*" element={<h1>Page Not Found</h1>} />
       </Route>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="*" element={<h1>Page Not Found</h1>} />
     </Routes>
     
   )
