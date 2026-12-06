@@ -10,10 +10,13 @@ import RegisterPage from '../pages/RegisterPage'
 import FavoritesPage from '../pages/FavoritesPage'
 import MyApplicationsPage from '../pages/MyApplicationsPage'
 import ProfilePage from '../pages/ProfilePage'
+import MainLayout from '../layouts/MainLayout'
 
 const AppRoutes = () => {
   return (
     <Routes>
+      <Route element={<MainLayout />}>
+
       <Route path="/" element={<HomePage />} />
       <Route path="/pets" element={<BrowsePetsPage />} />
       <Route path="/find-my-pet" element={<FindMyPetPage />} />
@@ -26,7 +29,9 @@ const AppRoutes = () => {
       <Route path="/profile" element={<ProfilePage />} />
 
       <Route path="*" element={<h1>Page Not Found</h1>} />
+      </Route>
     </Routes>
+    
   )
 }
 
