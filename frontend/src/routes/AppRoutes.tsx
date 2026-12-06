@@ -1,0 +1,33 @@
+import { Routes, Route } from 'react-router-dom'
+
+import HomePage from '../pages/HomePage'
+import BrowsePetsPage from '../pages/BrowsePetsPage'
+import FindMyPetPage from '../pages/FindMyPetPage'
+import HowItWorksPage from '../pages/HowItWorksPage'
+import AboutPage from '../pages/AboutPage'
+import LoginPage from '../pages/LoginPage'
+import RegisterPage from '../pages/RegisterPage'
+import FavoritesPage from '../pages/FavoritesPage'
+import MyApplicationsPage from '../pages/MyApplicationsPage'
+import ProfilePage from '../pages/ProfilePage'
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/pets" element={<BrowsePetsPage />} />
+      <Route path="/find-my-pet" element={<FindMyPetPage />} />
+      <Route path="/how-it-works" element={<HowItWorksPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/favorites" element={<FavoritesPage />} />
+      <Route path="/my-applications" element={<MyApplicationsPage />} />
+      <Route path="/profile" element={<ProfilePage />} />
+
+      <Route path="*" element={<h1>Page Not Found</h1>} />
+    </Routes>
+  )
+}
+
+export default AppRoutes
