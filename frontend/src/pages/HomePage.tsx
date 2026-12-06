@@ -1,5 +1,11 @@
+import HeroSection from '../components/home/HeroSection'
+
 const HomePage = () => {
-  return <h1>Home Page</h1>
+  return (
+    <>
+      <HeroSection />
+    </>
+  )
 }
 
 export default HomePage
