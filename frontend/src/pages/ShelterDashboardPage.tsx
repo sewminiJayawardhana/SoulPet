@@ -1,4 +1,6 @@
 
+import { Link } from 'react-router-dom'
+
 import {
   PawPrint,
   ClipboardList,
@@ -6,6 +8,7 @@ import {
   CheckCircle,
   LayoutDashboard,
   XCircle,
+  PlusCircle,
 } from 'lucide-react'
 
 import { pets } from '../data/pets'
@@ -52,6 +55,7 @@ const ShelterDashboardPage = () => {
           bg-white border border-border
           rounded-2xl p-5">
 
+          {/* Shelter Logo */}
           <div className="flex items-center gap-3 mb-8">
 
             <div className="bg-primary rounded-xl
@@ -71,6 +75,7 @@ const ShelterDashboardPage = () => {
 
           </div>
 
+          {/* Sidebar Navigation */}
           <nav className="space-y-3">
 
             <a
@@ -87,17 +92,29 @@ const ShelterDashboardPage = () => {
               href="#manage-pets"
               className="flex items-center gap-3
                 text-muted hover:bg-soft-blue
-                rounded-xl p-3"
+                rounded-xl p-3 transition-colors"
             >
               <PawPrint size={20} />
               Manage Pets
             </a>
 
+            {/* Step 6.2 - Add New Pet Navigation */}
+            <Link
+              to="/shelter/pets/add"
+              className="flex items-center gap-3
+                text-muted hover:bg-soft-blue
+                hover:text-primary-dark
+                rounded-xl p-3 transition-colors"
+            >
+              <PlusCircle size={20} />
+              Add New Pet
+            </Link>
+
             <a
               href="#applications"
               className="flex items-center gap-3
                 text-muted hover:bg-soft-blue
-                rounded-xl p-3"
+                rounded-xl p-3 transition-colors"
             >
               <ClipboardList size={20} />
               Applications
@@ -110,6 +127,7 @@ const ShelterDashboardPage = () => {
         {/* Main Content */}
         <main className="flex-1 min-w-0">
 
+          {/* Dashboard Header */}
           <div id="dashboard" className="scroll-mt-28 mb-8">
 
             <h1 className="text-3xl md:text-4xl
@@ -229,6 +247,7 @@ const ShelterDashboardPage = () => {
 
                     </div>
 
+                    {/* Applicant Information */}
                     <div className="bg-page-bg rounded-xl
                       p-4 mt-5 space-y-2 text-sm text-muted">
 
@@ -242,6 +261,7 @@ const ShelterDashboardPage = () => {
 
                     </div>
 
+                    {/* Approve and Reject Buttons */}
                     {application.status === 'Pending' && (
 
                       <div className="flex flex-wrap
@@ -289,6 +309,7 @@ const ShelterDashboardPage = () => {
                 )
               })}
 
+              {/* Empty Applications */}
               {applications.length === 0 && (
 
                 <div className="py-12 text-center">
@@ -321,11 +342,28 @@ const ShelterDashboardPage = () => {
               rounded-2xl p-5 md:p-7 mt-7 scroll-mt-28"
           >
 
-            <h2 className="text-xl font-bold
-              text-navy mb-6">
-              Listed Pets
-            </h2>
+            {/* Step 6.3 - Updated Listed Pets Header */}
+            <div className="flex flex-wrap items-center
+              justify-between gap-4 mb-6">
 
+              <h2 className="text-xl font-bold text-navy">
+                Listed Pets
+              </h2>
+
+              <Link
+                to="/shelter/pets/add"
+                className="inline-flex items-center gap-2
+                  bg-primary-dark hover:bg-primary
+                  text-white rounded-full px-5 py-3
+                  text-sm font-medium transition-colors"
+              >
+                <PlusCircle size={19} />
+                Add New Pet
+              </Link>
+
+            </div>
+
+            {/* Pet List */}
             <div className="grid grid-cols-1
               sm:grid-cols-2 xl:grid-cols-3 gap-4">
 
@@ -341,7 +379,7 @@ const ShelterDashboardPage = () => {
                     src={pet.image}
                     alt={pet.name}
                     className="w-16 h-16 rounded-lg
-                      object-cover"
+                      object-cover shrink-0"
                   />
 
                   <div className="min-w-0">
