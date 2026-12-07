@@ -23,7 +23,7 @@ const PetCard = ({ pet }: PetCardProps) => {
   const favorite = isFavorite(pet.id)
 
   return (
-    <article className="group flex flex-col h-full bg-white border border-border rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+    <article className="group flex flex-col bg-white border border-border rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
 
       {/* Pet Image */}
       <div className="relative h-64 overflow-hidden">
