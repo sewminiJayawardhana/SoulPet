@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   PawPrint,
   Heart,
+  ClipboardList,
   UserRound,
   Menu,
   X,
@@ -110,6 +111,17 @@ const Navbar = () => {
                 </span>
               )}
             </NavLink>
+            
+        {/* Applications Button */}    
+            <Link
+              to="/my-applications"
+              className="hidden lg:inline-flex items-center
+                gap-2 bg-soft-blue text-primary-dark
+                rounded-full px-5 py-3 font-medium"
+            >
+              <ClipboardList size={19} />
+              My Applications
+            </Link>
 
             {/* Sign In Button */}
             <Link
@@ -210,6 +222,26 @@ const Navbar = () => {
                 </span>
               )}
             </NavLink>
+
+        {/* Mobile Applications */}   
+          <NavLink
+            to="/my-applications"
+            onClick={() => setIsMenuOpen(false)}
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-4 py-3
+              rounded-xl text-sm font-medium
+              transition-colors ${
+                isActive
+                  ? 'bg-soft-blue text-primary-dark'
+                  : 'text-muted hover:bg-soft-blue'
+              }`
+            }
+          >
+            <ClipboardList size={20} className="text-primary" />
+
+            <span>My Applications</span>
+          </NavLink>
+
 
             {/* Mobile Sign In */}
             <Link
