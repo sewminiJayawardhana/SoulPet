@@ -13,6 +13,7 @@ import MyApplicationsPage from '../pages/MyApplicationsPage'
 import ProfilePage from '../pages/ProfilePage'
 import MainLayout from '../layouts/MainLayout'
 import PetDetailsPage from '../pages/PetDetailsPage'
+import AdoptionApplicationPage from '../pages/AdoptionApplicationPage'
 
 const AppRoutes = () => {
   return (
@@ -28,6 +29,7 @@ const AppRoutes = () => {
       <Route path="/about" element={<AboutPage />} />
       <Route path="/favorites" element={<FavoritesPage />} />
       <Route path="/my-applications" element={<MyApplicationsPage />} />
+      <Route path="adopt/:id" element={<AdoptionApplicationPage />}/>
       <Route path="/profile" element={<ProfilePage />} />
 
       </Route>

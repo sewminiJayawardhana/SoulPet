@@ -21,11 +21,14 @@ import {
 import { pets } from '../data/pets'
 import { formatAge } from '../utils/formatAge'
 import { useFavorites } from '../hooks/useFavorites'
+import { useAdoption } from '../hooks/useAdoption'
 
 const PetDetailsPage = () => {
   const { id } = useParams<{ id: string }>()
   const { isFavorite, toggleFavorite } = useFavorites()
   const [showAdoptionNotice, setShowAdoptionNotice] = useState(false)
+
+  const { hasApplied } = useAdoption()
 
   const pet = pets.find((item) => item.id === id)
 
@@ -117,6 +120,24 @@ const PetDetailsPage = () => {
         >
           <ArrowLeft size={20} />
           Back to Browse Pets
+        </Link>
+
+        <Link
+          to={
+            hasApplied(String(pet.id))
+              ? '/my-applications'
+              : `/adopt/${pet.id}`
+          }
+          className="w-full flex items-center justify-center
+            gap-3 bg-primary-dark hover:bg-primary
+            text-white rounded-full py-4
+            font-medium transition-colors"
+        >
+          <Heart size={20} />
+
+          {hasApplied(String(pet.id))
+            ? 'View My Application'
+            : 'Apply to Adopt'}
         </Link>
 
         {/* Main Pet Information */}
