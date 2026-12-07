@@ -1,13 +1,6 @@
 
 import { Link } from 'react-router-dom'
-import {
-  Heart,
-  CalendarDays,
-  Ruler,
-  MapPin,
-  Zap,
-  PawPrint,
-} from 'lucide-react'
+import { Heart,CalendarDays,Ruler,MapPin,Zap,PawPrint,} from 'lucide-react'
 
 import type { Pet } from '../../types/pet'
 import { formatAge } from '../../utils/formatAge'
@@ -20,8 +13,7 @@ interface PetCardProps {
 const PetCard = ({ pet }: PetCardProps) => {
   const { isFavorite, toggleFavorite } = useFavorites()
 
-  const favorite = isFavorite(pet.id)
-
+  const favorite = isFavorite(String(pet.id))
   return (
     <article className="group flex flex-col bg-white border border-border rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
 
@@ -38,19 +30,29 @@ const PetCard = ({ pet }: PetCardProps) => {
         {/* Favorite Button */}
         <button
           type="button"
-          onClick={() => toggleFavorite(pet.id)}
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            toggleFavorite(String(pet.id))
+          }}
           aria-label={
-            favorite ? 'Remove from favorites' : 'Add to favorites'
+            favorite
+              ? 'Remove from favorites'
+              : 'Add to favorites'
           }
           aria-pressed={favorite}
-          className="absolute top-4 right-4 w-11 h-11 bg-white/95 rounded-full flex items-center justify-center shadow-sm hover:bg-soft-blue transition-colors"
+          className="absolute top-4 right-4
+            w-10 h-10 rounded-full bg-white
+            flex items-center justify-center
+            shadow-sm hover:bg-soft-blue
+            transition-colors"
         >
-          <Heart
+        <Heart
             size={21}
             className={
               favorite
                 ? 'fill-primary text-primary'
-                : 'text-navy'
+                : 'text-primary-dark'
             }
           />
         </button>
