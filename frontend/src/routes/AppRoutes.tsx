@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import HomePage from '../pages/HomePage'
 import BrowsePetsPage from '../pages/BrowsePetsPage'
 import FindMyPetPage from '../pages/FindMyPetPage'
+import MatchingResultsPage from '../pages/MatchingResultsPage'
 import HowItWorksPage from '../pages/HowItWorksPage'
 import AboutPage from '../pages/AboutPage'
 import LoginPage from '../pages/LoginPage'
@@ -22,6 +23,7 @@ const AppRoutes = () => {
       <Route path="/pets" element={<BrowsePetsPage />} />
       <Route path="/pets/:id" element={<PetDetailsPage />} />
       <Route path="/find-my-pet" element={<FindMyPetPage />} />
+      <Route path="/matching-results" element={<MatchingResultsPage />}/>
       <Route path="/how-it-works" element={<HowItWorksPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/favorites" element={<FavoritesPage />} />
