@@ -14,6 +14,7 @@ import ProfilePage from '../pages/ProfilePage'
 import MainLayout from '../layouts/MainLayout'
 import PetDetailsPage from '../pages/PetDetailsPage'
 import AdoptionApplicationPage from '../pages/AdoptionApplicationPage'
+import ShelterDashboardPage from '../pages/ShelterDashboardPage'
 
 const AppRoutes = () => {
   return (
@@ -31,6 +32,7 @@ const AppRoutes = () => {
       <Route path="/my-applications" element={<MyApplicationsPage />} />
       <Route path="adopt/:id" element={<AdoptionApplicationPage />}/>
       <Route path="/profile" element={<ProfilePage />} />
+      <Route path="shelter/dashboard" element={<ShelterDashboardPage />}/>
 
       </Route>
         <Route path="/login" element={<LoginPage />} />
