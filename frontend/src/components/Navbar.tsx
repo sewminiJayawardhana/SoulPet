@@ -1,6 +1,6 @@
 
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   PawPrint,
   Heart,
@@ -8,6 +8,8 @@ import {
   Menu,
   X,
 } from 'lucide-react'
+
+import { useFavorites } from '../hooks/useFavorites'
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -20,119 +22,209 @@ const navLinks = [
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
+  const { favoriteIds } = useFavorites()
+
+  const location = useLocation()
+
+  useEffect(() => {
+    setIsMenuOpen(false)
+  }, [location.pathname])
+
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-border">
 
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
 
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center justify-between h-20 gap-4">
 
-          <div className="w-11 h-11 bg-primary rounded-2xl flex items-center justify-center">
-            <PawPrint size={25} className="text-white" />
-          </div>
+          {/* Logo */}
+          <Link
+            to="/"
+            className="flex items-center gap-3 shrink-0"
+          >
+            <div className="w-11 h-11 rounded-2xl bg-primary
+              flex items-center justify-center text-white">
 
-          <span className="font-heading font-bold text-2xl text-navy">
-            Soul<span className="text-primary"> Pet</span>
-          </span>
+              <PawPrint size={26} />
 
-        </Link>
+            </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-1">
+            <span className="text-2xl font-bold text-navy">
+              Soul <span className="text-primary">Pet</span>
+            </span>
+          </Link>
 
-          {navLinks.map((link) => (
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden lg:flex items-center gap-2"
+          >
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                end={link.path === '/'}
+                className={({ isActive }) =>
+                  `px-5 py-2.5 rounded-full text-sm
+                  font-medium whitespace-nowrap
+                  transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-soft-blue text-primary-dark'
+                      : 'text-muted hover:bg-soft-blue hover:text-primary-dark'
+                  }`
+                }
+              >
+                {link.name}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Desktop Action Buttons */}
+          <div className="hidden lg:flex items-center gap-3">
+
+            {/* Favorites Button */}
             <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === '/'}
+              to="/favorites"
+              aria-label={`Favorites, ${favoriteIds.length} saved pets`}
               className={({ isActive }) =>
-                `px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${
+                `relative w-11 h-11 rounded-full
+                border border-border flex items-center
+                justify-center transition-colors ${
                   isActive
                     ? 'bg-soft-blue text-primary-dark'
-                    : 'text-muted hover:bg-page-bg hover:text-primary-dark'
+                    : 'bg-white text-primary-dark hover:bg-soft-blue'
                 }`
               }
             >
-              {link.name}
+              <Heart size={22} />
+
+              {/* Favorites Counter */}
+              {favoriteIds.length > 0 && (
+                <span className="absolute -top-1 -right-1
+                  min-w-5 h-5 px-1 rounded-full
+                  bg-primary text-white text-[10px]
+                  flex items-center justify-center font-semibold">
+
+                  {favoriteIds.length}
+
+                </span>
+              )}
             </NavLink>
-          ))}
 
-        </nav>
+            {/* Sign In Button */}
+            <Link
+              to="/login"
+              className="inline-flex items-center justify-center
+                gap-2 bg-primary-dark text-white
+                px-6 py-3 rounded-full font-medium
+                text-sm whitespace-nowrap
+                hover:bg-navy transition-colors"
+            >
+              <UserRound size={19} />
+              Sign In
+            </Link>
 
-        {/* Desktop Actions */}
-        <div className="hidden xl:flex items-center gap-3">
+          </div>
 
-          <Link
-            to="/favorites"
-            aria-label="Favorite pets"
-            className="w-11 h-11 rounded-full border border-border flex items-center justify-center hover:bg-soft-blue transition-colors"
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={
+              isMenuOpen ? 'Close menu' : 'Open menu'
+            }
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            className="lg:hidden shrink-0 p-2 rounded-lg
+              text-navy hover:bg-soft-blue
+              transition-colors"
           >
-            <Heart size={20} className="text-primary-dark" />
-          </Link>
-
-          <Link
-            to="/login"
-            className="flex items-center gap-2 bg-primary-dark text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-navy transition-colors"
-          >
-            <UserRound size={18} />
-            Sign In
-          </Link>
+            {isMenuOpen ? (
+              <X size={25} />
+            ) : (
+              <Menu size={25} />
+            )}
+          </button>
 
         </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded={isMenuOpen}
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="xl:hidden p-2 rounded-lg text-navy hover:bg-soft-blue"
-        >
-          {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
-        </button>
-
       </div>
 
       {/* Mobile Navigation */}
       {isMenuOpen && (
-        <nav className="xl:hidden bg-white border-t border-border px-6 py-4 flex flex-col gap-2">
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="lg:hidden bg-white border-t
+            border-border px-4 py-5
+            max-h-[calc(100dvh-5rem)] overflow-y-auto"
+        >
+          <div className="flex flex-col gap-2">
 
-          {navLinks.map((link) => (
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                end={link.path === '/'}
+                onClick={() => setIsMenuOpen(false)}
+                className={({ isActive }) =>
+                  `px-4 py-3 rounded-xl font-medium
+                  text-sm transition-colors ${
+                    isActive
+                      ? 'bg-soft-blue text-primary-dark'
+                      : 'text-muted hover:bg-soft-blue hover:text-primary-dark'
+                  }`
+                }
+              >
+                {link.name}
+              </NavLink>
+            ))}
+
+            <div className="border-t border-border my-2" />
+
+            {/* Mobile Favorites */}
             <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === '/'}
+              to="/favorites"
               onClick={() => setIsMenuOpen(false)}
               className={({ isActive }) =>
-                `px-4 py-3 rounded-xl font-medium ${
+                `flex items-center gap-3 px-4 py-3
+                rounded-xl text-sm font-medium
+                transition-colors ${
                   isActive
                     ? 'bg-soft-blue text-primary-dark'
-                    : 'text-muted hover:bg-page-bg'
+                    : 'text-muted hover:bg-soft-blue'
                 }`
               }
             >
-              {link.name}
+              <Heart size={20} className="text-primary" />
+
+              <span>My Favorites</span>
+
+              {favoriteIds.length > 0 && (
+                <span className="ml-auto min-w-6 h-6
+                  px-2 rounded-full bg-primary
+                  text-white text-xs flex items-center
+                  justify-center">
+
+                  {favoriteIds.length}
+
+                </span>
+              )}
             </NavLink>
-          ))}
 
-          <Link
-            to="/favorites"
-            onClick={() => setIsMenuOpen(false)}
-            className="flex items-center gap-2 px-4 py-3 text-navy"
-          >
-            <Heart size={19} />
-            Favorites
-          </Link>
+            {/* Mobile Sign In */}
+            <Link
+              to="/login"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex items-center justify-center
+                gap-2 bg-primary-dark text-white
+                px-5 py-3 rounded-full font-medium
+                mt-3 hover:bg-navy transition-colors"
+            >
+              <UserRound size={19} />
+              Sign In
+            </Link>
 
-          <Link
-            to="/login"
-            onClick={() => setIsMenuOpen(false)}
-            className="bg-primary-dark text-white text-center py-3 rounded-full"
-          >
-            Sign In
-          </Link>
-
+          </div>
         </nav>
       )}
 
