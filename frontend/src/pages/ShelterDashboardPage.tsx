@@ -11,11 +11,12 @@ import {
   PlusCircle,
 } from 'lucide-react'
 
-import { pets } from '../data/pets'
+import { usePets } from '../context/PetContext' // NEW
 import { useAdoption } from '../hooks/useAdoption'
 
 const ShelterDashboardPage = () => {
   const { applications, updateStatus } = useAdoption()
+  const { pets } = usePets() // NEW: Get pets from shared context
 
   const stats = [
     {
