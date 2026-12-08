@@ -2,9 +2,11 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import PetCard from '../pets/PetCard'
-import { pets } from '../../data/pets'
+import { usePets } from '../../context/PetContext' // UPDATED
 
 const FeaturedPets = () => {
+  const { pets } = usePets() // NEW
+
   const featuredPets = pets
     .filter((pet) => pet.status === 'Available')
     .slice(0, 3)
@@ -47,6 +49,13 @@ const FeaturedPets = () => {
           ))}
 
         </div>
+
+        {/* NEW: Display message when no pets are available */}
+        {featuredPets.length === 0 && (
+          <p className="text-center text-muted py-10">
+            No featured pets are available at the moment.
+          </p>
+        )}
 
       </div>
 
