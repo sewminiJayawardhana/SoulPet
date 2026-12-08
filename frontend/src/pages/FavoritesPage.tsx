@@ -8,12 +8,14 @@ import {
 } from 'lucide-react'
 
 import PetCard from '../components/pets/PetCard'
-import { pets } from '../data/pets'
 import { useFavorites } from '../hooks/useFavorites'
+import { usePets } from '../context/PetContext' // NEW
 
 const FavoritesPage = () => {
   const { favoriteIds, removeFavorite } = useFavorites()
+  const { pets } = usePets() // NEW
 
+  // UPDATED: Get favorite pets from shared PetContext
   const favoritePets = pets.filter((pet) =>
     favoriteIds.includes(String(pet.id))
   )
