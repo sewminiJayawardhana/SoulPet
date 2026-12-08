@@ -18,18 +18,31 @@ import {
   UserRound,
 } from 'lucide-react'
 
-import { pets } from '../data/pets'
+// UPDATED: Removed static pets import.
+// import { pets } from '../data/pets'
+
+// NEW: Import shared PetContext hook.
+import { usePets } from '../context/PetContext'
+
 import { formatAge } from '../utils/formatAge'
 import { useFavorites } from '../hooks/useFavorites'
 import { useAdoption } from '../hooks/useAdoption'
 
 const PetDetailsPage = () => {
+
   const { id } = useParams<{ id: string }>()
+
+  // NEW: Get pets from shared context.
+  const { pets } = usePets()
+
   const { isFavorite, toggleFavorite } = useFavorites()
-  const [showAdoptionNotice, setShowAdoptionNotice] = useState(false)
+
+  const [showAdoptionNotice, setShowAdoptionNotice] =
+    useState(false)
 
   const { hasApplied } = useAdoption()
 
+  // UPDATED: Find the selected pet from shared context.
   const pet = pets.find((item) => item.id === id)
 
   // Pet Not Found
