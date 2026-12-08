@@ -12,12 +12,14 @@ import {
 import MatchCard from '../components/matching/MatchCard'
 import MatchingStepper from '../components/matching/MatchingStepper'
 
-import { pets } from '../data/pets'
 import { matchPets } from '../utils/matchPets'
 import type { MatchingProfile } from '../types/matching'
+import { usePets } from '../context/PetContext' // NEW
 
 const MatchingResultsPage = () => {
   const location = useLocation()
+
+  const { pets } = usePets() // NEW: Get shared pets
 
   const profile =
     location.state?.profile as MatchingProfile | undefined
@@ -48,6 +50,7 @@ const MatchingResultsPage = () => {
     )
   }
 
+  // UPDATED: Match against pets from shared context
   const results = matchPets(pets, profile)
 
   return (
