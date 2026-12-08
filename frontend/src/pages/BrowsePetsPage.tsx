@@ -9,11 +9,21 @@ import {
 
 import PetCard from '../components/pets/PetCard'
 import PetFiltersSidebar from '../components/pets/PetFiltersSidebar'
-import { pets } from '../data/pets'
+
+// UPDATED: Remove static pets import.
+// import { pets } from '../data/pets'
+
+// NEW: Import shared PetContext hook.
+import { usePets } from '../context/PetContext'
+
 import { defaultFilters } from '../types/filters'
 import type { PetFilters } from '../types/filters'
 
 const BrowsePetsPage = () => {
+
+  // NEW: Get all pets from shared PetContext.
+  const { pets } = usePets()
+
   const [searchParams, setSearchParams] = useSearchParams()
 
   const speciesParam = searchParams.get('species')
