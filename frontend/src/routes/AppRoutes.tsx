@@ -31,10 +31,10 @@ const AppRoutes = () => {
       <Route path="/about" element={<AboutPage />} />
       <Route path="/favorites" element={<FavoritesPage />} />
       <Route path="/my-applications" element={<MyApplicationsPage />} />
-      <Route path="adopt/:id" element={<AdoptionApplicationPage />}/>
+      <Route path="/adopt/:id" element={<AdoptionApplicationPage />} />
       <Route path="/profile" element={<ProfilePage />} />
-      <Route path="shelter/dashboard" element={<ShelterDashboardPage />}/>
-      <Route path="shelter/pets/add" element={<AddPetPage />}/>
+      <Route path="/shelter/dashboard" element={<ShelterDashboardPage />}/>
+      <Route path="/shelter/pets/add" element={<AddPetPage />}/>
 
       </Route>
         <Route path="/login" element={<LoginPage />} />

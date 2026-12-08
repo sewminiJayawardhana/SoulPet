@@ -17,7 +17,8 @@ import {
   ClipboardCheck,
 } from 'lucide-react'
 
-import { pets } from '../data/pets'
+// NEW: Get pets from shared PetContext
+import { usePets } from '../context/PetContext'
 import { useAdoption } from '../hooks/useAdoption'
 import type { AdoptionFormData } from '../types/adoption'
 
@@ -46,8 +47,12 @@ const AdoptionApplicationPage = () => {
 
   const { submitApplication, hasApplied } = useAdoption()
 
+  // NEW: Get all pets from shared context
+  const { pets } = usePets()
+
+  // UPDATED: Find selected pet from shared pets list
   const pet = pets.find(
-    (item) => String(item.id) === id
+    (item) => String(item.id) === String(id)
   )
 
   const [form, setForm] =
