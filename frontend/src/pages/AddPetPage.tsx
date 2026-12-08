@@ -21,10 +21,44 @@ import {
   CheckCircle,
 } from 'lucide-react'
 
+import { usePets } from '../context/PetContext'
 import type {
   PetFormData,
   Compatibility,
 } from '../types/petForm'
+
+
+// NEW: Convert selected image into a Data URL.
+// This allows the image to be saved in localStorage.
+const fileToDataUrl = (file: File): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result)
+      } else {
+        reject(new Error('Unable to read image file.'))
+      }
+    }
+
+    reader.onerror = () => {
+      reject(new Error('Image conversion failed.'))
+    }
+
+    reader.readAsDataURL(file)
+  })
+}
+
+// NEW: Convert form compatibility values into Pet interface values.
+const toBooleanOrNull = (
+  value: 'Yes' | 'No' | 'Unknown'
+): boolean | null => {
+  if (value === 'Yes') return true
+  if (value === 'No') return false
+  return null
+}
+
 
 const initialForm: PetFormData = {
   name: '',
@@ -68,6 +102,8 @@ const sectionClass = `
 
 const AddPetPage = () => {
 
+  const { addPet } = usePets()
+  
   const [form, setForm] =
     useState<PetFormData>(initialForm)
 
@@ -162,73 +198,124 @@ const AddPetPage = () => {
     }
   }
 
-  // Handle form submission
-  const handleSubmit = (
-    event: FormEvent<HTMLFormElement>
-  ) => {
-    event.preventDefault()
+// UPDATED: Handle form submission and save pet in shared context.
+const handleSubmit = async (
+  event: FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault()
 
-    if (!imageFile) {
-      setError('Please upload a pet photo.')
-      return
-    }
+  if (!imageFile) {
+    setError('Please upload a pet photo.')
+    return
+  }
 
-    if (
-      !form.name.trim() ||
-      !form.breed.trim() ||
-      !form.location.trim() ||
-      !form.gender ||
-      !form.size ||
-      !form.energyLevel ||
-      !form.careLevel ||
-      !form.experienceRequired ||
-      !form.description.trim()
-    ) {
-      setError('Please complete all required fields.')
-      return
-    }
+  if (
+    !form.name.trim() ||
+    !form.breed.trim() ||
+    !form.location.trim() ||
+    !form.gender ||
+    !form.size ||
+    !form.energyLevel ||
+    !form.careLevel ||
+    !form.experienceRequired ||
+    !form.description.trim()
+  ) {
+    setError('Please complete all required fields.')
+    return
+  }
 
-    const age = Number(form.ageMonths)
-    const activity = Number(form.dailyActivityMinutes)
+  const age = Number(form.ageMonths)
+  const activity = Number(form.dailyActivityMinutes)
 
-    if (
-      form.ageMonths.trim() === '' ||
-      !Number.isInteger(age) ||
-      age < 0 ||
-      age > 360
-    ) {
-      setError('Please enter a valid age in months.')
-      return
-    }
+  if (
+    form.ageMonths.trim() === '' ||
+    !Number.isInteger(age) ||
+    age < 0 ||
+    age > 360
+  ) {
+    setError('Please enter a valid age in months.')
+    return
+  }
 
-    if (
-      form.dailyActivityMinutes.trim() === '' ||
-      !Number.isInteger(activity) ||
-      activity < 0 ||
-      activity > 1440
-    ) {
-      setError('Please enter valid daily activity minutes.')
-      return
-    }
+  if (
+    form.dailyActivityMinutes.trim() === '' ||
+    !Number.isInteger(activity) ||
+    activity < 0 ||
+    activity > 1440
+  ) {
+    setError('Please enter valid daily activity minutes.')
+    return
+  }
 
+  try {
+    // NEW: Convert the image File into a persistent string.
+    const imageDataUrl = await fileToDataUrl(imageFile)
+
+    // NEW: Create an object matching the Pet interface.
     const petData = {
-      ...form,
       name: form.name.trim(),
+
+      // NEW: Pet interface uses lowercase species values.
+      species: form.type.toLowerCase() as 'dog' | 'cat',
+
       breed: form.breed.trim(),
-      location: form.location.trim(),
-      description: form.description.trim(),
       ageMonths: age,
-      dailyActivityMinutes: activity,
-      adoptionStatus: 'Available',
-      image: imageFile,
+      gender: form.gender as 'Male' | 'Female',
+      size: form.size as 'Small' | 'Medium' | 'Large',
+
+      energyLevel: form.energyLevel as 'Low' | 'Medium' | 'High',
+      careLevel: form.careLevel as 'Low' | 'Medium' | 'High',
+
+      location: form.location.trim(),
+
+      // NEW: Save the converted image string, not the File object.
+      image: imageDataUrl,
+
+      description: form.description.trim(),
+
+      // NEW: Convert Yes/No/Unknown values into boolean values.
+      vaccinated: form.vaccinated === 'Yes',
+
+      // These fields are not currently collected by this form.
+      // They use temporary default values until the form is extended.
+      neutered: false,
+      houseTrained: false,
+
+      apartmentFriendly: toBooleanOrNull(form.apartmentFriendly),
+      goodWithChildren: toBooleanOrNull(form.goodWithChildren),
+      goodWithDogs: toBooleanOrNull(form.goodWithDogs),
+      goodWithCats: toBooleanOrNull(form.goodWithCats),
+
+      experienceRequired: form.experienceRequired as
+        'Beginner' | 'Experienced',
+
+      // Required fields in the Pet interface.
+      shelterName: 'Not specified',
+
+      // NEW: Pet interface uses status, not adoptionStatus.
+      status: 'Available' as const,
     }
 
-    // Development preview only
-    console.log('New Pet Data:', petData)
+    // NEW: Add the pet to the shared PetContext.
+    // PetContext generates the id and createdAt values.
+    addPet(petData)
 
     setError('')
     setSuccess(true)
+
+    // NEW: Clear the form after successfully adding the pet.
+    setForm(initialForm)
+    setImageFile(null)
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ''
+    }
+
+  } catch (error) {
+    console.error('Error adding pet:', error)
+    setError('Unable to save pet. Please try again.')
   }
+}
 
   const compatibilityFields = [
     {
@@ -879,14 +966,14 @@ const AddPetPage = () => {
               <CheckCircle size={21} className="shrink-0" />
 
               <div>
-                <p className="font-semibold">
-                  Pet information validated successfully!
-                </p>
+                {/* UPDATED: Show actual save success message. */}
+                  <p className="font-semibold">
+                    Pet added successfully!
+                  </p>
 
-                <p className="mt-1">
-                  Development preview only.
-                  The pet has not been saved yet.
-                </p>
+                  <p className="mt-1">
+                    The pet is now available in the shared pet list.
+                  </p>
               </div>
 
             </div>
