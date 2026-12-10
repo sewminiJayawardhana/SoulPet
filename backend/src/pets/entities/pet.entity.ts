@@ -1,0 +1,94 @@
+
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+} from 'typeorm';
+
+export enum PetSpecies {
+  DOG = 'dog',
+  CAT = 'cat',
+}
+
+export enum PetGender {
+  MALE = 'male',
+  FEMALE = 'female',
+}
+
+export enum PetSize {
+  SMALL = 'small',
+  MEDIUM = 'medium',
+  LARGE = 'large',
+}
+
+export enum AdoptionStatus {
+  AVAILABLE = 'available',
+  PENDING = 'pending',
+  ADOPTED = 'adopted',
+}
+
+@Entity('pets')
+export class Pet {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Column({ length: 100 })
+  name: string;
+
+  @Column({
+    type: 'enum',
+    enum: PetSpecies,
+  })
+  species: PetSpecies;
+
+  @Column({ length: 100 })
+  breed: string;
+
+  @Column({ type: 'int' })
+  age: number;
+
+  @Column({
+    type: 'enum',
+    enum: PetGender,
+  })
+  gender: PetGender;
+
+  @Column({
+    type: 'enum',
+    enum: PetSize,
+  })
+  size: PetSize;
+
+  @Column({ type: 'text' })
+  description: string;
+
+  @Column({ length: 150 })
+  location: string;
+
+  @Column({ nullable: true })
+  imageUrl: string;
+
+  @Column({ type: 'text', nullable: true })
+  healthStatus: string;
+
+  @Column({ default: false })
+  vaccinated: boolean;
+
+  @Column({
+    type: 'enum',
+    enum: AdoptionStatus,
+    default: AdoptionStatus.AVAILABLE,
+  })
+  adoptionStatus: AdoptionStatus;
+
+  @Column({ type: 'uuid' })
+  ownerId: string;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+}
