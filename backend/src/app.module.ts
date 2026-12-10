@@ -6,6 +6,7 @@ import { UsersModule } from './users/users.module.js';
 import { PetsModule } from './pets/pets.module.js';
 import { AdoptionsModule } from './adoptions/adoptions.module.js';
 import { FavoritesModule } from './favorites/favorites.module.js';
+import { ReportsModule } from './reports/reports.module.js';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -38,7 +39,7 @@ import { AppService } from './app.service.js';
         synchronize: true,
       }),
     }),
-      UsersModule,  PetsModule, AdoptionsModule,  FavoritesModule,
+      UsersModule,  PetsModule, AdoptionsModule,  FavoritesModule,ReportsModule,
   ],
 
   controllers: [AppController],

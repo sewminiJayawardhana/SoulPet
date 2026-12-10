@@ -6,4 +6,4 @@ import { Favorite } from './entities/favorite.entity.js';
   imports: [TypeOrmModule.forFeature([Favorite])],
   exports: [TypeOrmModule],
 })
-export class FavoritesModule {}
+export class FavoritesModule {} 

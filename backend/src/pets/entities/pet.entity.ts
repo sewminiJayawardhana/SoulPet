@@ -4,8 +4,11 @@ import {
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  UpdateDateColumn,
+  UpdateDateColumn,OneToMany 
 } from 'typeorm';
+
+import { Favorite } from '../../favorites/entities/favorite.entity.js';
+import { Report } from '../../reports/entities/report.entity.js';
 
 export enum PetSpecies {
   DOG = 'dog',
@@ -91,4 +94,10 @@ export class Pet {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  @OneToMany(() => Favorite, (favorite) => favorite.pet)
+ favorites: Favorite[];
+
+  @OneToMany(() => Report, (report) => report.pet)
+  reports: Report[];
 }
