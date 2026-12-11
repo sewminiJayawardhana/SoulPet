@@ -8,6 +8,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
+import { JwtService } from '@nestjs/jwt';
 
 import { User } from '../users/entities/user.entity.js';
 import { RegisterDto } from './dto/register.dto.js';
@@ -18,6 +19,7 @@ export class AuthService {
   constructor(
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
+    private readonly jwtService: JwtService,
   ) {}
 
   async register(registerDto: RegisterDto) {
@@ -50,7 +52,7 @@ export class AuthService {
     const { password: _, ...userData } = savedUser;
 
     return {
-      message: 'User registered successfully',
+      message: 'User registered successfully',  
       user: userData,
     };
   }
@@ -83,9 +85,16 @@ async login(loginDto: LoginDto) {
 
   // Remove password before returning user data
   const { password: _, ...userData } = user;
+  
+  //Generate JWT token
+  const accessToken = await this.jwtService.signAsync({
+  sub: user.id,
+  email: user.email,
+});
 
   return {
     message: 'Login successful',
+    access_token: accessToken,
     user: userData,
   };
 }
