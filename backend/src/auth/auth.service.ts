@@ -2,6 +2,7 @@
 import {
   Injectable,
   ConflictException,
+  UnauthorizedException,
 } from '@nestjs/common';
 
 import { InjectRepository } from '@nestjs/typeorm';
@@ -10,6 +11,7 @@ import * as bcrypt from 'bcrypt';
 
 import { User } from '../users/entities/user.entity.js';
 import { RegisterDto } from './dto/register.dto.js';
+import { LoginDto } from './dto/login.dto.js';
 
 @Injectable()
 export class AuthService {
@@ -52,4 +54,42 @@ export class AuthService {
       user: userData,
     };
   }
+
+
+async login(loginDto: LoginDto) {
+  const { email, password } = loginDto;
+
+  // Find user and include the hidden password column
+  const user = await this.userRepository
+    .createQueryBuilder('user')
+    .addSelect('user.password')
+    .where('user.email = :email', { email })
+    .getOne();
+
+  // Check whether user exists
+  if (!user) {
+    throw new UnauthorizedException('Invalid email or password');
+  }
+
+  // Compare entered password with hashed password
+  const isPasswordValid = await bcrypt.compare(
+    password,
+    user.password,
+  );
+
+  if (!isPasswordValid) {
+    throw new UnauthorizedException('Invalid email or password');
+  }
+
+  // Remove password before returning user data
+  const { password: _, ...userData } = user;
+
+  return {
+    message: 'Login successful',
+    user: userData,
+  };
 }
+
+}
+
+
