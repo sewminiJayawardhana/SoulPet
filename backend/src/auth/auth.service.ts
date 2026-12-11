@@ -90,6 +90,7 @@ async login(loginDto: LoginDto) {
   const accessToken = await this.jwtService.signAsync({
   sub: user.id,
   email: user.email,
+  role: user.role,
 });
 
   return {
