@@ -7,6 +7,7 @@ import {
   Unique,
   ManyToOne,
   JoinColumn,
+  type Relation,
 } from 'typeorm';
 
 import { User } from '../../users/entities/user.entity.js';
@@ -31,11 +32,11 @@ export class Favorite {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'userId' })
-  user: User;
+  user: Relation<User>;
 
   @ManyToOne(() => Pet, (pet) => pet.favorites, {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'petId' })
-  pet: Pet;
+  pet: Relation<Pet>;
 }

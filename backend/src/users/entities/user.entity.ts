@@ -5,9 +5,10 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
-  OneToMany
+  OneToMany,
+  type Relation,
 } from 'typeorm';
-
+import { Adoption } from '../../adoptions/entities/adoption.entity.js';
 import { Favorite } from '../../favorites/entities/favorite.entity.js';
 import { Report } from '../../reports/entities/report.entity.js';
 
@@ -50,8 +51,12 @@ export class User {
   updatedAt: Date;
 
   @OneToMany(() => Favorite, (favorite) => favorite.user)
-favorites: Favorite[];
+  favorites: Relation<Favorite[]>;
 
-@OneToMany(() => Report, (report) => report.user)
-reports: Report[];
+  @OneToMany(() => Report, (report) => report.user)
+  reports: Relation<Report[]>;
+
+  @OneToMany(() => Adoption, (adoption) => adoption.user)
+  adoptions: Relation<Adoption[]>;
 }
+

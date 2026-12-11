@@ -6,6 +6,7 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+  type Relation,
 } from 'typeorm';
 
 import { User } from '../../users/entities/user.entity.js';
@@ -49,12 +50,12 @@ export class Report {
     onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'userId' })
-  user: User;
+  user: Relation<User>;
 
   @ManyToOne(() => Pet, (pet) => pet.reports, {
     nullable: true,
     onDelete: 'SET NULL',
   })
   @JoinColumn({ name: 'petId' })
-  pet: Pet | null;
+  pet: Relation<Pet> | null;
 }

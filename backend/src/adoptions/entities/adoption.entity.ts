@@ -5,8 +5,13 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  ManyToOne,
+  JoinColumn,
+  type Relation,
 } from 'typeorm';
 
+import { User } from '../../users/entities/user.entity.js';
+import { Pet } from '../../pets/entities/pet.entity.js';
 export enum AdoptionStatus {
   PENDING = 'pending',
   APPROVED = 'approved',
@@ -60,4 +65,12 @@ export class Adoption {
 
   @UpdateDateColumn()
   updatedAt: Date;
+
+  @ManyToOne(() => User, (user) => user.adoptions)
+  @JoinColumn({ name: 'userId' })
+  user: Relation<User>;
+
+  @ManyToOne(() => Pet, (pet) => pet.adoptions)
+  @JoinColumn({ name: 'petId' })
+  pet: Relation<Pet>;
 }
