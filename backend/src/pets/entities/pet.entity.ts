@@ -6,12 +6,15 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  ManyToOne,
+  JoinColumn,
   type Relation,
 } from 'typeorm';
 
 import { Favorite } from '../../favorites/entities/favorite.entity.js';
 import { Report } from '../../reports/entities/report.entity.js';
 import { Adoption } from '../../adoptions/entities/adoption.entity.js';
+import { User } from '../../users/entities/user.entity.js';
 
 export enum PetSpecies {
   DOG = 'dog',
@@ -89,8 +92,11 @@ export class Pet {
   })
   adoptionStatus: AdoptionStatus;
 
-  @Column({ type: 'uuid' })
-  ownerId: string;
+  @ManyToOne(() => User, (user) => user.pets, {
+    nullable: false,
+  })
+  @JoinColumn({ name: 'ownerId' })
+  owner: Relation<User>;
 
   @CreateDateColumn()
   createdAt: Date;

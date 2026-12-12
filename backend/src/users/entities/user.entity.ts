@@ -11,6 +11,7 @@ import {
 import { Adoption } from '../../adoptions/entities/adoption.entity.js';
 import { Favorite } from '../../favorites/entities/favorite.entity.js';
 import { Report } from '../../reports/entities/report.entity.js';
+import { Pet } from '../../pets/entities/pet.entity.js';
 
 export enum UserRole {
   USER = 'user',
@@ -58,5 +59,8 @@ export class User {
 
   @OneToMany(() => Adoption, (adoption) => adoption.user)
   adoptions: Relation<Adoption[]>;
+
+  @OneToMany(() => Pet, (pet) => pet.owner)
+  pets: Relation<Pet[]>;
 }
 
