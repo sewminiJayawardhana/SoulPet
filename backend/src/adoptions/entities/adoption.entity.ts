@@ -55,10 +55,10 @@ export class Adoption {
   status: AdoptionStatus;
 
   @Column({ type: 'text', nullable: true })
-  adminNote: string;
+  adminNote: string | null;
 
   @Column({ type: 'timestamp', nullable: true })
-  reviewedAt: Date;
+  reviewedAt: Date | null;
 
   @CreateDateColumn()
   createdAt: Date;
