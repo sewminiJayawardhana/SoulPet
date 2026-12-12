@@ -7,6 +7,7 @@ import {
   Delete,
   Body,
   Param,
+  Query,
   UseGuards,
   Request,
   ParseUUIDPipe,
@@ -17,6 +18,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
 import { CreatePetDto } from './dto/create-pet.dto.js';
 import { UpdatePetDto } from './dto/update-pet.dto.js';
+import { QueryPetDto } from './dto/query-pet.dto.js';
 
 type AuthenticatedRequest = {
   user: {
@@ -46,8 +48,8 @@ export class PetsController {
 
   // Get all pets (Public)
   @Get()
-  findAll() {
-    return this.petsService.findAll();
+  findAll(@Query() query: QueryPetDto) {
+    return this.petsService.findAll(query);
   }
 
   // Get a single pet (Public)
