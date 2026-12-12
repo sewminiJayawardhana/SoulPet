@@ -1,7 +1,8 @@
-
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
+import { apiClient } from '../api/client'
+import { useAuth } from './AuthContext'
 import { AdoptionContext } from './adoptionContext'
 
 import type {
@@ -10,13 +11,79 @@ import type {
   ApplicationStatus,
 } from '../types/adoption'
 
+interface BackendAdoption {
+  id: string
+  userId: string
+  petId: string
+  phone: string
+  address: string
+  housingType: string
+  hasOtherPets: boolean
+  petExperience?: string | null
+  reason: string
+  status: 'pending' | 'approved' | 'rejected'
+  createdAt: string
+  user?: {
+    fullName?: string
+    email?: string
+  }
+}
+
+const mapStatus = (status: BackendAdoption['status']): ApplicationStatus => {
+  if (status === 'approved') return 'Approved'
+  if (status === 'rejected') return 'Rejected'
+  return 'Pending'
+}
+
+const mapBackendAdoption = (item: BackendAdoption): AdoptionApplication => ({
+  id: item.id,
+  petId: item.petId,
+  fullName: item.user?.fullName ?? '',
+  email: item.user?.email ?? '',
+  phone: item.phone,
+  city: '',
+  address: item.address,
+  homeType: item.housingType,
+  experience: item.petExperience ?? '',
+  reason: item.reason,
+  agreed: true,
+  status: mapStatus(item.status),
+  submittedAt: item.createdAt,
+})
+
 interface Props {
   children: ReactNode
 }
 
 const AdoptionProvider = ({ children }: Props) => {
-  const [applications, setApplications] =
-    useState<AdoptionApplication[]>([])
+  const { isAuthenticated, user } = useAuth()
+  const [applications, setApplications] = useState<AdoptionApplication[]>([])
+
+  useEffect(() => {
+    if (!isAuthenticated || !user) {
+      setApplications([])
+      return
+    }
+
+    let cancelled = false
+    const endpoint =
+      user.role === 'admin' ? '/adoptions' : '/adoptions/my-applications'
+
+    apiClient
+      .get<BackendAdoption[]>(endpoint)
+      .then(({ data }) => {
+        if (!cancelled) {
+          setApplications(data.map(mapBackendAdoption))
+        }
+      })
+      .catch((error) => {
+        console.error('Unable to load adoption applications', error)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [isAuthenticated, user])
 
   const hasApplied = (petId: string) => {
     return applications.some(
@@ -28,26 +95,44 @@ const AdoptionProvider = ({ children }: Props) => {
     petId: string,
     data: AdoptionFormData
   ): boolean => {
-
-    if (hasApplied(petId)) {
+    if (!isAuthenticated || hasApplied(petId)) {
       return false
     }
 
-    const newApplication: AdoptionApplication = {
+    const tempId = crypto.randomUUID()
+    const optimisticApplication: AdoptionApplication = {
       ...data,
-      id: crypto.randomUUID(),
+      id: tempId,
       petId,
       status: 'Pending',
       submittedAt: new Date().toISOString(),
     }
 
-    setApplications((previous) => {
-      if (previous.some((app) => app.petId === petId)) {
-        return previous
-      }
+    setApplications((previous) => [...previous, optimisticApplication])
 
-      return [...previous, newApplication]
-    })
+    apiClient
+      .post<BackendAdoption>('/adoptions', {
+        petId,
+        phone: data.phone,
+        address: data.address,
+        housingType: data.homeType || 'Apartment',
+        hasOtherPets: false,
+        petExperience: data.experience,
+        reason: data.reason,
+      })
+      .then(({ data: saved }) => {
+        setApplications((previous) =>
+          previous.map((app) =>
+            app.id === tempId ? mapBackendAdoption(saved) : app
+          )
+        )
+      })
+      .catch((error) => {
+        console.error('Unable to submit adoption application', error)
+        setApplications((previous) =>
+          previous.filter((app) => app.id !== tempId)
+        )
+      })
 
     return true
   }
@@ -56,6 +141,8 @@ const AdoptionProvider = ({ children }: Props) => {
     applicationId: string,
     status: ApplicationStatus
   ) => {
+    const previousApplications = applications
+
     setApplications((previous) =>
       previous.map((application) =>
         application.id === applicationId
@@ -63,6 +150,15 @@ const AdoptionProvider = ({ children }: Props) => {
           : application
       )
     )
+
+    apiClient
+      .patch<BackendAdoption>(`/adoptions/${applicationId}/review`, {
+        status: status.toLowerCase(),
+      })
+      .catch((error) => {
+        console.error('Unable to update application status', error)
+        setApplications(previousApplications)
+      })
   }
 
   return (

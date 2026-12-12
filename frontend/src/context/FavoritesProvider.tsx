@@ -1,62 +1,86 @@
-
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
+import { apiClient } from '../api/client'
+import { useAuth } from './AuthContext'
 import { FavoritesContext } from './FavoritesContext'
 
-const STORAGE_KEY = 'soul-pet-favorites'
+interface BackendFavorite {
+  id: string
+  userId: string
+  petId: string
+  createdAt: string
+}
 
 interface Props {
   children: ReactNode
 }
 
 const FavoritesProvider = ({ children }: Props) => {
-  const [favoriteIds, setFavoriteIds] = useState<string[]>(
-    () => {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY)
-
-        if (!saved) return []
-
-        const parsed = JSON.parse(saved)
-
-        return Array.isArray(parsed)
-          ? [...new Set(parsed.map(String))]
-          : []
-      } catch {
-        return []
-      }
-    }
-  )
+  const { isAuthenticated } = useAuth()
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([])
 
   useEffect(() => {
-    try {
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(favoriteIds)
-      )
-    } catch (error) {
-      console.error('Unable to save favorites', error)
+    if (!isAuthenticated) {
+      setFavoriteIds([])
+      return
     }
-  }, [favoriteIds])
+
+    let cancelled = false
+
+    apiClient
+      .get<BackendFavorite[]>('/favorites')
+      .then(({ data }) => {
+        if (!cancelled) {
+          setFavoriteIds(data.map((fav) => fav.petId))
+        }
+      })
+      .catch((error) => {
+        console.error('Unable to load favorites', error)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [isAuthenticated])
 
   const toggleFavorite = (petId: string) => {
+    if (!isAuthenticated) return
+
+    const alreadyFavorite = favoriteIds.includes(petId)
+
     setFavoriteIds((previous) =>
-      previous.includes(petId)
+      alreadyFavorite
         ? previous.filter((id) => id !== petId)
         : [...previous, petId]
     )
+
+    const request = alreadyFavorite
+      ? apiClient.delete(`/favorites/${petId}`)
+      : apiClient.post(`/favorites/${petId}`)
+
+    request.catch((error) => {
+      console.error('Unable to update favorite', error)
+      setFavoriteIds((previous) =>
+        alreadyFavorite
+          ? [...new Set([...previous, petId])]
+          : previous.filter((id) => id !== petId)
+      )
+    })
   }
 
   const removeFavorite = (petId: string) => {
-    setFavoriteIds((previous) =>
-      previous.filter((id) => id !== petId)
-    )
+    if (!isAuthenticated) return
+
+    setFavoriteIds((previous) => previous.filter((id) => id !== petId))
+
+    apiClient.delete(`/favorites/${petId}`).catch((error) => {
+      console.error('Unable to remove favorite', error)
+      setFavoriteIds((previous) => [...new Set([...previous, petId])])
+    })
   }
 
-  const isFavorite = (petId: string) => {
-    return favoriteIds.includes(petId)
-  }
+  const isFavorite = (petId: string) => favoriteIds.includes(petId)
 
   return (
     <FavoritesContext.Provider

@@ -1,88 +1,157 @@
-
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
   type ReactNode,
 } from 'react'
 
+import { apiClient } from '../api/client'
 import type { Pet } from '../types/pet'
-import { pets as initialPets } from '../data/pets'
+
+interface BackendPet {
+  id: string
+  name: string
+  species: 'dog' | 'cat'
+  breed: string
+  age: number
+  gender: 'male' | 'female'
+  size: 'small' | 'medium' | 'large'
+  description: string
+  location: string
+  imageUrl?: string | null
+  healthStatus?: string | null
+  vaccinated: boolean
+  adoptionStatus: 'available' | 'pending' | 'adopted'
+  ownerId?: string
+  createdAt: string
+}
+
+interface PetsApiResponse {
+  data: BackendPet[]
+  total: number
+  page: number
+  limit: number
+  totalPages: number
+}
+
+const capitalize = <T extends string>(value: string): T =>
+  (value.charAt(0).toUpperCase() + value.slice(1).toLowerCase()) as T
+
+const mapBackendPet = (pet: BackendPet): Pet => ({
+  id: pet.id,
+  name: pet.name,
+  species: pet.species,
+  breed: pet.breed,
+  ageMonths: pet.age * 12,
+  gender: capitalize<'Male' | 'Female'>(pet.gender),
+  size: capitalize<'Small' | 'Medium' | 'Large'>(pet.size),
+  energyLevel: 'Medium',
+  location: pet.location,
+  image: pet.imageUrl ?? '',
+  description: pet.description,
+  vaccinated: pet.vaccinated,
+  neutered: false,
+  houseTrained: false,
+  apartmentFriendly: false,
+  goodWithChildren: null,
+  goodWithDogs: null,
+  goodWithCats: null,
+  careLevel: 'Medium',
+  experienceRequired: 'Beginner',
+  shelterName: 'Soul Pet Shelter',
+  status: capitalize<'Available' | 'Pending' | 'Adopted'>(pet.adoptionStatus),
+  createdAt: pet.createdAt,
+})
+
+const mapFrontendPetToCreatePayload = (pet: Omit<Pet, 'id' | 'createdAt'>) => {
+  const payload: Record<string, unknown> = {
+    name: pet.name,
+    species: pet.species,
+    breed: pet.breed,
+    age: Math.min(30, Math.max(0, Math.round(pet.ageMonths / 12))),
+    gender: pet.gender.toLowerCase(),
+    size: pet.size.toLowerCase(),
+    description: pet.description,
+    location: pet.location,
+    vaccinated: pet.vaccinated,
+  }
+
+  if (pet.image && /^https?:\/\//.test(pet.image)) {
+    payload.imageUrl = pet.image
+  }
+
+  return payload
+}
 
 // Context data structure
 interface PetContextType {
   pets: Pet[]
+  loading: boolean
+  error: string | null
+  refreshPets: () => Promise<void>
   addPet: (pet: Omit<Pet, 'id' | 'createdAt'>) => void
 }
 
-// Create Context
-const PetContext = createContext<PetContextType | undefined>(
-  undefined
-)
+const PetContext = createContext<PetContextType | undefined>(undefined)
 
-// Provider Props
 interface PetProviderProps {
   children: ReactNode
 }
 
-// Pet Provider
 export const PetProvider = ({ children }: PetProviderProps) => {
+  const [pets, setPets] = useState<Pet[]>([])
+  const [loading, setLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string | null>(null)
 
-  // Load pets from localStorage or use initial static data
-  const [pets, setPets] = useState<Pet[]>(() => {
+  const refreshPets = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+
     try {
-      const savedPets = localStorage.getItem('soul-pet-pets')
-
-      if (savedPets !== null) {
-        const parsedPets = JSON.parse(savedPets)
-
-        if (Array.isArray(parsedPets)) {
-          return parsedPets
-        }
-      }
-    } catch (error) {
-      console.error('Error loading pets:', error)
+      const { data } = await apiClient.get<PetsApiResponse | BackendPet[]>(
+        '/pets',
+        { params: { page: 1, limit: 50 } }
+      )
+      const list = Array.isArray(data) ? data : data.data
+      setPets(list.map(mapBackendPet))
+    } catch (err) {
+      console.error('Error loading pets:', err)
+      setError('Failed to load pets from server.')
+    } finally {
+      setLoading(false)
     }
+  }, [])
 
-    return initialPets
-  })
-
-  // Save pets whenever the data changes
   useEffect(() => {
-    localStorage.setItem('soul-pet-pets', JSON.stringify(pets))
-  }, [pets])
+    void refreshPets()
+  }, [refreshPets])
 
-  // Add a new pet
   const addPet = (newPet: Omit<Pet, 'id' | 'createdAt'>) => {
-
-    const petWithDetails: Pet = {
-      ...newPet,
-      id: String(Date.now()),
-      createdAt: new Date().toISOString(),
-    }
-
-    setPets((previousPets) => [
-      petWithDetails,
-      ...previousPets,
-    ])
+    void apiClient
+      .post<BackendPet>('/pets', mapFrontendPetToCreatePayload(newPet))
+      .then(({ data }) => {
+        setPets((previousPets) => [mapBackendPet(data), ...previousPets])
+      })
+      .catch((err) => {
+        console.error('Error adding pet:', err)
+        setError('Failed to add pet.')
+      })
   }
 
   return (
-    <PetContext.Provider value={{ pets, addPet }}>
+    <PetContext.Provider value={{ pets, loading, error, refreshPets, addPet }}>
       {children}
     </PetContext.Provider>
   )
 }
 
-// Custom Hook
 export const usePets = () => {
   const context = useContext(PetContext)
 
   if (!context) {
-    throw new Error(
-      'usePets must be used inside PetProvider'
-    )
+    throw new Error('usePets must be used inside PetProvider')
   }
 
   return context
