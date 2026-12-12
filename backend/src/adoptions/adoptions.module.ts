@@ -6,6 +6,7 @@ import { Adoption } from './entities/adoption.entity.js';
 import { Pet } from '../pets/entities/pet.entity.js';
 
 import { AdoptionsService } from './adoptions.service.js';
+import { AdoptionsController } from './adoptions.controller.js';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { AdoptionsService } from './adoptions.service.js';
       Pet,
     ]),
   ],
+  controllers: [AdoptionsController],
   providers: [AdoptionsService],
   exports: [AdoptionsService],
 })
