@@ -1,7 +1,8 @@
 
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import {
   UserRound,
   Mail,
@@ -12,12 +13,16 @@ import {
 
 import AuthLayout from '../layouts/AuthLayout'
 import AuthInput from '../components/auth/AuthInput'
+import { useAuth } from '../context/AuthContext'
 import type {
   RegisterFormData,
   UserRole,
 } from '../types/auth'
 
 const RegisterPage = () => {
+  const navigate = useNavigate()
+  const { register } = useAuth()
+
   const [form, setForm] = useState<RegisterFormData>({
     fullName: '',
     email: '',
@@ -31,6 +36,8 @@ const RegisterPage = () => {
     Record<string, string>
   >({})
 
+  const [submitting, setSubmitting] = useState(false)
+  const [apiError, setApiError] = useState('')
   const [message, setMessage] = useState('')
 
   const updateField = <K extends keyof RegisterFormData>(
@@ -43,10 +50,11 @@ const RegisterPage = () => {
     }))
   }
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     setMessage('')
+    setApiError('')
 
     const newErrors: Record<string, string> = {}
 
@@ -83,10 +91,31 @@ const RegisterPage = () => {
       return
     }
 
-    // Registration API will be connected later
-    setMessage(
-      'Validation completed. Registration API is not connected yet.'
-    )
+    setSubmitting(true)
+
+    try {
+      await register({
+        fullName: form.fullName.trim(),
+        email: form.email.trim().toLowerCase(),
+        password: form.password,
+      })
+
+      setMessage('Account created successfully. Redirecting to sign in...')
+      setTimeout(() => navigate('/login'), 1000)
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const resMessage = err.response?.data?.message
+        setApiError(
+          Array.isArray(resMessage)
+            ? resMessage.join('. ')
+            : (resMessage ?? 'Registration failed. Please check your details.')
+        )
+      } else {
+        setApiError('Unable to create account. Please try again.')
+      }
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const roles = [
@@ -223,11 +252,18 @@ const RegisterPage = () => {
 
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy text-white py-2.5 rounded-full text-sm font-medium transition-colors"
+          disabled={submitting}
+          className="w-full flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy disabled:opacity-60 text-white py-2.5 rounded-full text-sm font-medium transition-colors"
         >
           <UserPlus size={16} />
-          Create Account
+          {submitting ? 'Creating Account...' : 'Create Account'}
         </button>
+
+        {apiError && (
+          <p role="alert" className="bg-red-50 rounded-xl p-3 text-xs text-red-600">
+            {apiError}
+          </p>
+        )}
 
         {message && (
           <p role="status" className="bg-soft-blue rounded-xl p-3 text-xs text-primary-dark">

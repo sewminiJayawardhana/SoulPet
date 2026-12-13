@@ -1,15 +1,17 @@
 
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   PawPrint,
   Heart,
   ClipboardList,
   UserRound,
+  LogOut,
   Menu,
   X,
 } from 'lucide-react'
 
+import { useAuth } from '../context/AuthContext'
 import { useFavorites } from '../hooks/useFavorites'
 
 const navLinks = [
@@ -23,9 +25,17 @@ const navLinks = [
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
+  const navigate = useNavigate()
+  const { user, isAuthenticated, logout } = useAuth()
   const { favoriteIds } = useFavorites()
 
   const location = useLocation()
+
+  const handleLogout = () => {
+    logout()
+    setIsMenuOpen(false)
+    navigate('/')
+  }
 
   useEffect(() => {
     setIsMenuOpen(false)
@@ -124,18 +134,46 @@ const Navbar = () => {
               My Applications
             </Link>
 
-            {/* Sign In Button */}
-            <Link
-              to="/login"
-              className="inline-flex items-center justify-center
-                gap-1.5 bg-primary-dark text-white
-                px-4 py-2 rounded-full font-medium
-                text-sm whitespace-nowrap
-                hover:bg-navy transition-colors"
-            >
-              <UserRound size={16} />
-              Sign In
-            </Link>
+            {/* Auth Button */}
+            {isAuthenticated && user ? (
+              <>
+                <Link
+                  to="/profile"
+                  className="inline-flex items-center justify-center
+                    gap-1.5 bg-white border border-border text-navy
+                    px-3.5 py-2 rounded-full font-medium
+                    text-sm whitespace-nowrap
+                    hover:bg-soft-blue transition-colors"
+                >
+                  <UserRound size={16} className="text-primary" />
+                  {user.fullName.split(' ')[0]}
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  aria-label="Sign out"
+                  className="inline-flex items-center justify-center
+                    w-9 h-9 rounded-full border border-border
+                    text-muted hover:bg-red-50 hover:text-red-600
+                    transition-colors"
+                >
+                  <LogOut size={16} />
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="inline-flex items-center justify-center
+                  gap-1.5 bg-primary-dark text-white
+                  px-4 py-2 rounded-full font-medium
+                  text-sm whitespace-nowrap
+                  hover:bg-navy transition-colors"
+              >
+                <UserRound size={16} />
+                Sign In
+              </Link>
+            )}
 
           </div>
 
@@ -244,18 +282,51 @@ const Navbar = () => {
           </NavLink>
 
 
-            {/* Mobile Sign In */}
-            <Link
-              to="/login"
-              onClick={() => setIsMenuOpen(false)}
-              className="flex items-center justify-center
-                gap-2 bg-primary-dark text-white
-                px-5 py-3 rounded-full font-medium
-                mt-3 hover:bg-navy transition-colors"
-            >
-              <UserRound size={19} />
-              Sign In
-            </Link>
+            {/* Mobile Auth */}
+            {isAuthenticated && user ? (
+              <>
+                <NavLink
+                  to="/profile"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-4 py-3
+                    rounded-xl text-sm font-medium
+                    transition-colors ${
+                      isActive
+                        ? 'bg-soft-blue text-primary-dark'
+                        : 'text-muted hover:bg-soft-blue'
+                    }`
+                  }
+                >
+                  <UserRound size={20} className="text-primary" />
+                  <span>{user.fullName}</span>
+                </NavLink>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex items-center justify-center
+                    gap-2 bg-red-50 text-red-600
+                    px-5 py-2.5 rounded-full font-medium text-sm
+                    mt-2 hover:bg-red-100 transition-colors"
+                >
+                  <LogOut size={16} />
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center justify-center
+                  gap-2 bg-primary-dark text-white
+                  px-5 py-2.5 rounded-full font-medium text-sm
+                  mt-3 hover:bg-navy transition-colors"
+              >
+                <UserRound size={16} />
+                Sign In
+              </Link>
+            )}
 
           </div>
         </nav>

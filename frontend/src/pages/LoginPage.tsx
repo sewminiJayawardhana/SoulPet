@@ -1,26 +1,31 @@
-
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import { Mail, Lock, LogIn } from 'lucide-react'
 
 import AuthLayout from '../layouts/AuthLayout'
 import AuthInput from '../components/auth/AuthInput'
+import { useAuth } from '../context/AuthContext'
 
 const LoginPage = () => {
+  const navigate = useNavigate()
+  const { login } = useAuth()
+
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
   const [errors, setErrors] = useState<
     Record<string, string>
   >({})
 
-  const [message, setMessage] = useState('')
+  const [apiError, setApiError] = useState('')
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    setMessage('')
+    setApiError('')
 
     const newErrors: Record<string, string> = {}
 
@@ -40,10 +45,25 @@ const LoginPage = () => {
       return
     }
 
-    // Backend authentication will be added later
-    setMessage(
-      'Validation completed. Authentication API is not connected yet.'
-    )
+    setSubmitting(true)
+
+    try {
+      const user = await login(email.trim().toLowerCase(), password)
+      navigate(user.role === 'admin' ? '/shelter/dashboard' : '/')
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const message = err.response?.data?.message
+        setApiError(
+          Array.isArray(message)
+            ? message.join('. ')
+            : (message ?? 'Invalid email or password.')
+        )
+      } else {
+        setApiError('Unable to sign in. Please try again.')
+      }
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -80,15 +100,16 @@ const LoginPage = () => {
 
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy text-white py-2.5 rounded-full text-sm font-medium transition-colors"
+          disabled={submitting}
+          className="w-full flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy disabled:opacity-60 text-white py-2.5 rounded-full text-sm font-medium transition-colors"
         >
           <LogIn size={16} />
-          Sign In
+          {submitting ? 'Signing In...' : 'Sign In'}
         </button>
 
-        {message && (
-          <p role="status" className="bg-soft-blue text-primary-dark rounded-xl p-3 text-xs">
-            {message}
+        {apiError && (
+          <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-xs">
+            {apiError}
           </p>
         )}
 
