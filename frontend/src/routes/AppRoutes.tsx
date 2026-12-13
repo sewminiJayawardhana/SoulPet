@@ -16,32 +16,45 @@ import PetDetailsPage from '../pages/PetDetailsPage'
 import AdoptionApplicationPage from '../pages/AdoptionApplicationPage'
 import ShelterDashboardPage from '../pages/ShelterDashboardPage'
 import AddPetPage from '../pages/AddPetPage'
+import ProtectedRoute from '../components/auth/ProtectedRoute'
 
 const AppRoutes = () => {
   return (
     <Routes>
       <Route element={<MainLayout />}>
+        {/* Public Routes */}
+        <Route path="/" element={<HomePage />} />
+        <Route path="/pets" element={<BrowsePetsPage />} />
+        <Route path="/pets/:id" element={<PetDetailsPage />} />
+        <Route path="/find-my-pet" element={<FindMyPetPage />} />
+        <Route path="/matching-results" element={<MatchingResultsPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/about" element={<AboutPage />} />
 
-      <Route path="/" element={<HomePage />} />
-      <Route path="/pets" element={<BrowsePetsPage />} />
-      <Route path="/pets/:id" element={<PetDetailsPage />} />
-      <Route path="/find-my-pet" element={<FindMyPetPage />} />
-      <Route path="/matching-results" element={<MatchingResultsPage />}/>
-      <Route path="/how-it-works" element={<HowItWorksPage />} />
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/favorites" element={<FavoritesPage />} />
-      <Route path="/my-applications" element={<MyApplicationsPage />} />
-      <Route path="/adopt/:id" element={<AdoptionApplicationPage />} />
-      <Route path="/profile" element={<ProfilePage />} />
-      <Route path="/shelter/dashboard" element={<ShelterDashboardPage />}/>
-      <Route path="/shelter/pets/add" element={<AddPetPage />}/>
+        {/* Authenticated User Routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/my-applications" element={<MyApplicationsPage />} />
+          <Route path="/adopt/:id" element={<AdoptionApplicationPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
 
+        {/* Shelter & Admin Routes */}
+        <Route element={<ProtectedRoute allowedRoles={['shelter', 'admin']} />}>
+          <Route path="/shelter/dashboard" element={<ShelterDashboardPage />} />
+          <Route path="/shelter/pets/add" element={<AddPetPage />} />
+        </Route>
+
+        {/* Admin-Only Routes */}
+        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+          <Route path="/admin/dashboard" element={<ShelterDashboardPage />} />
+        </Route>
       </Route>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="*" element={<h1>Page Not Found</h1>} />
+
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="*" element={<h1>Page Not Found</h1>} />
     </Routes>
-    
   )
 }
 

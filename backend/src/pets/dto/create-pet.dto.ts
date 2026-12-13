@@ -16,6 +16,8 @@ import {
   PetSpecies,
   PetGender,
   PetSize,
+  PetLevel,
+  ExperienceLevel,
 } from '../entities/pet.entity.js';
 
 export class CreatePetDto {
@@ -36,6 +38,12 @@ export class CreatePetDto {
   @Min(0)
   @Max(30)
   age: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(360)
+  ageMonths?: number;
 
   @IsEnum(PetGender)
   gender: PetGender;
@@ -63,4 +71,45 @@ export class CreatePetDto {
   @IsOptional()
   @IsBoolean()
   vaccinated?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  neutered?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  houseTrained?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  apartmentFriendly?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  goodWithChildren?: boolean | null;
+
+  @IsOptional()
+  @IsBoolean()
+  goodWithDogs?: boolean | null;
+
+  @IsOptional()
+  @IsBoolean()
+  goodWithCats?: boolean | null;
+
+  @IsOptional()
+  @IsEnum(PetLevel)
+  energyLevel?: PetLevel;
+
+  @IsOptional()
+  @IsEnum(PetLevel)
+  careLevel?: PetLevel;
+
+  @IsOptional()
+  @IsEnum(ExperienceLevel)
+  experienceRequired?: ExperienceLevel;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(150)
+  shelterName?: string;
 }

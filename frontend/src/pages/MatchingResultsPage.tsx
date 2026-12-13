@@ -19,7 +19,7 @@ import { usePets } from '../context/PetContext' // NEW
 const MatchingResultsPage = () => {
   const location = useLocation()
 
-  const { pets } = usePets() // NEW: Get shared pets
+  const { pets, loading } = usePets() // Get pets from backend via shared context
 
   const profile =
     location.state?.profile as MatchingProfile | undefined
@@ -50,7 +50,16 @@ const MatchingResultsPage = () => {
     )
   }
 
-  // UPDATED: Match against pets from shared context
+  if (loading) {
+    return (
+      <section className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
+        <Sparkles size={40} className="text-primary mb-4 animate-pulse" />
+        <p className="text-muted text-sm">Finding your best matches...</p>
+      </section>
+    )
+  }
+
+  // Match against pets from PostgreSQL via PetContext
   const results = matchPets(pets, profile)
 
   return (

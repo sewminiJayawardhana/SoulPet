@@ -38,6 +38,17 @@ export enum AdoptionStatus {
   ADOPTED = 'adopted',
 }
 
+export enum PetLevel {
+  LOW = 'low',
+  MEDIUM = 'medium',
+  HIGH = 'high',
+}
+
+export enum ExperienceLevel {
+  BEGINNER = 'beginner',
+  EXPERIENCED = 'experienced',
+}
+
 @Entity('pets')
 export class Pet {
   @PrimaryGeneratedColumn('uuid')
@@ -57,6 +68,9 @@ export class Pet {
 
   @Column({ type: 'int' })
   age: number;
+
+  @Column({ type: 'int', nullable: true })
+  ageMonths: number | null;
 
   @Column({
     type: 'enum',
@@ -84,6 +98,48 @@ export class Pet {
 
   @Column({ default: false })
   vaccinated: boolean;
+
+  @Column({ default: false })
+  neutered: boolean;
+
+  @Column({ default: false })
+  houseTrained: boolean;
+
+  @Column({ default: false })
+  apartmentFriendly: boolean;
+
+  @Column({ type: 'boolean', nullable: true, default: null })
+  goodWithChildren: boolean | null;
+
+  @Column({ type: 'boolean', nullable: true, default: null })
+  goodWithDogs: boolean | null;
+
+  @Column({ type: 'boolean', nullable: true, default: null })
+  goodWithCats: boolean | null;
+
+  @Column({
+    type: 'enum',
+    enum: PetLevel,
+    default: PetLevel.MEDIUM,
+  })
+  energyLevel: PetLevel;
+
+  @Column({
+    type: 'enum',
+    enum: PetLevel,
+    default: PetLevel.MEDIUM,
+  })
+  careLevel: PetLevel;
+
+  @Column({
+    type: 'enum',
+    enum: ExperienceLevel,
+    default: ExperienceLevel.BEGINNER,
+  })
+  experienceRequired: ExperienceLevel;
+
+  @Column({ type: 'varchar', nullable: true, length: 150 })
+  shelterName: string | null;
 
   @Column({
     type: 'enum',
