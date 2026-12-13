@@ -52,7 +52,7 @@ const LoginPage = () => {
       subtitle="Sign in to continue your adoption journey."
     >
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
 
         <AuthInput
           label="Email Address"
@@ -80,21 +80,21 @@ const LoginPage = () => {
 
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy text-white py-3.5 rounded-full font-medium transition-colors"
+          className="w-full flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy text-white py-2.5 rounded-full text-sm font-medium transition-colors"
         >
-          <LogIn size={19} />
+          <LogIn size={16} />
           Sign In
         </button>
 
         {message && (
-          <p role="status" className="bg-soft-blue text-primary-dark rounded-xl p-4 text-sm">
+          <p role="status" className="bg-soft-blue text-primary-dark rounded-xl p-3 text-xs">
             {message}
           </p>
         )}
 
       </form>
 
-      <p className="text-center text-sm text-muted mt-8">
+      <p className="text-center text-sm text-muted mt-5">
         Don't have an account?{' '}
 
         <Link

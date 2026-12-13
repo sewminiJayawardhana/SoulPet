@@ -35,7 +35,7 @@ const AuthInput = ({
 
       <label
         htmlFor={name}
-        className="block text-sm font-medium text-navy mb-2"
+        className="block text-sm font-medium text-navy mb-1.5"
       >
         {label}
       </label>
@@ -43,8 +43,8 @@ const AuthInput = ({
       <div className="relative">
 
         <Icon
-          size={19}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+          size={16}
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
         />
 
         <input
@@ -57,7 +57,7 @@ const AuthInput = ({
           autoComplete={autoComplete}
           aria-invalid={!!error}
           aria-describedby={error ? `${name}-error` : undefined}
-          className={`w-full rounded-xl border bg-white pl-12 pr-12 py-3.5 outline-none text-sm transition-colors ${
+          className={`w-full rounded-xl border bg-white pl-10 pr-10 py-2.5 outline-none text-sm transition-colors ${
             error
               ? 'border-red-400'
               : 'border-border focus:border-primary'
@@ -69,16 +69,16 @@ const AuthInput = ({
             type="button"
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-muted"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
           >
-            {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+            {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
         )}
 
       </div>
 
       {error && (
-        <p id={`${name}-error`} className="text-red-500 text-xs mt-2">
+        <p id={`${name}-error`} className="text-red-500 text-xs mt-1.5">
           {error}
         </p>
       )}
