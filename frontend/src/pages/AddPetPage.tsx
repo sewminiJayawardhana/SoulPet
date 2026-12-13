@@ -281,7 +281,7 @@ const handleSubmit = async (
       neutered: false,
       houseTrained: false,
 
-      apartmentFriendly: toBooleanOrNull(form.apartmentFriendly),
+      apartmentFriendly: form.apartmentFriendly === 'Yes',
       goodWithChildren: toBooleanOrNull(form.goodWithChildren),
       goodWithDogs: toBooleanOrNull(form.goodWithDogs),
       goodWithCats: toBooleanOrNull(form.goodWithCats),
