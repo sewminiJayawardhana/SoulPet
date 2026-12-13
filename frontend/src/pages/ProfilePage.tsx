@@ -18,6 +18,7 @@ interface ProfileForm {
   fullName: string
   email: string
   phone: string
+  shelterName: string
 }
 
 const ProfilePage = () => {
@@ -27,6 +28,7 @@ const ProfilePage = () => {
     fullName: '',
     email: '',
     phone: '',
+    shelterName: '',
   })
 
   const [saving, setSaving] = useState(false)
@@ -39,6 +41,7 @@ const ProfilePage = () => {
         fullName: user.fullName ?? '',
         email: user.email ?? '',
         phone: user.phone ?? '',
+        shelterName: user.shelterName ?? '',
       })
     }
   }, [user])
@@ -59,6 +62,9 @@ const ProfilePage = () => {
       await apiClient.patch('/users/me', {
         fullName: profile.fullName.trim(),
         phone: profile.phone.trim() || undefined,
+        ...(user?.role === 'shelter'
+          ? { shelterName: profile.shelterName.trim() || undefined }
+          : {}),
       })
 
       await refreshUser()
@@ -119,7 +125,11 @@ const ProfilePage = () => {
               </h2>
 
               <p className="text-muted text-sm capitalize">
-                {user?.role === 'admin' ? 'Administrator' : 'Pet Adopter'}
+                {user?.role === 'admin'
+                  ? 'Administrator'
+                  : user?.role === 'shelter'
+                    ? 'Shelter Account'
+                    : 'Pet Adopter'}
               </p>
             </div>
 
@@ -195,6 +205,31 @@ const ProfilePage = () => {
                 className="w-full border border-border rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary text-navy"
               />
             </div>
+
+            {user?.role === 'shelter' && (
+              <div>
+                <label
+                  htmlFor="shelterName"
+                  className="block text-sm font-medium text-navy mb-1.5"
+                >
+                  Shelter Name
+                </label>
+                <input
+                  id="shelterName"
+                  type="text"
+                  value={profile.shelterName}
+                  onChange={(event) => {
+                    setProfile((prev) => ({
+                      ...prev,
+                      shelterName: event.target.value,
+                    }))
+                    setSaved(false)
+                  }}
+                  placeholder="Enter your shelter name"
+                  className="w-full border border-border rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary text-navy"
+                />
+              </div>
+            )}
 
           </div>
 

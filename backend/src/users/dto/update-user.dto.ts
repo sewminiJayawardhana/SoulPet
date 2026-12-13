@@ -14,4 +14,9 @@ export class UpdateUserDto {
   @IsOptional()
   @IsString()
   profileImage?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(150)
+  shelterName?: string;
 }

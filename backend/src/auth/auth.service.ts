@@ -10,7 +10,7 @@ import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 
-import { User } from '../users/entities/user.entity.js';
+import { User, UserRole } from '../users/entities/user.entity.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 
@@ -23,7 +23,14 @@ export class AuthService {
   ) {}
 
   async register(registerDto: RegisterDto) {
-    const { fullName, email, password, phone } = registerDto;
+    const {
+      fullName,
+      email,
+      password,
+      phone,
+      role = UserRole.ADOPTER,
+      shelterName,
+    } = registerDto;
 
     // Check whether email already exists
     const existingUser = await this.userRepository.findOne({
@@ -43,6 +50,8 @@ export class AuthService {
       email,
       password: hashedPassword,
       phone,
+      role,
+      shelterName: role === UserRole.SHELTER ? (shelterName?.trim() || null) : null,
     });
 
     // Save user in database
@@ -51,8 +60,16 @@ export class AuthService {
     // Return user details without password
     const { password: _, ...userData } = savedUser;
 
+    // Generate JWT token so auth response matches login
+    const accessToken = await this.jwtService.signAsync({
+      sub: savedUser.id,
+      email: savedUser.email,
+      role: savedUser.role,
+    });
+
     return {
-      message: 'User registered successfully',  
+      message: 'User registered successfully',
+      access_token: accessToken,
       user: userData,
     };
   }

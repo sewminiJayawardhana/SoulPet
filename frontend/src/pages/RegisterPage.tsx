@@ -94,14 +94,26 @@ const RegisterPage = () => {
     setSubmitting(true)
 
     try {
-      await register({
+      const user = await register({
         fullName: form.fullName.trim(),
         email: form.email.trim().toLowerCase(),
         password: form.password,
+        role: form.role,
+        ...(form.role === 'shelter'
+          ? { shelterName: form.shelterName.trim() }
+          : {}),
       })
 
-      setMessage('Account created successfully. Redirecting to sign in...')
-      setTimeout(() => navigate('/login'), 1000)
+      setMessage('Account created successfully. Redirecting...')
+      setTimeout(
+        () =>
+          navigate(
+            user.role === 'shelter' || user.role === 'admin'
+              ? '/shelter/dashboard'
+              : '/'
+          ),
+        800
+      )
     } catch (err) {
       if (axios.isAxiosError(err)) {
         const resMessage = err.response?.data?.message

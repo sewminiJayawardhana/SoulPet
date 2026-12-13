@@ -49,7 +49,11 @@ const LoginPage = () => {
 
     try {
       const user = await login(email.trim().toLowerCase(), password)
-      navigate(user.role === 'admin' ? '/shelter/dashboard' : '/')
+      navigate(
+        user.role === 'shelter' || user.role === 'admin'
+          ? '/shelter/dashboard'
+          : '/'
+      )
     } catch (err) {
       if (axios.isAxiosError(err)) {
         const message = err.response?.data?.message

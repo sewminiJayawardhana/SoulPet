@@ -14,7 +14,8 @@ import { Report } from '../../reports/entities/report.entity.js';
 import { Pet } from '../../pets/entities/pet.entity.js';
 
 export enum UserRole {
-  USER = 'user',
+  ADOPTER = 'adopter',
+  SHELTER = 'shelter',
   ADMIN = 'admin',
 }
 
@@ -41,9 +42,12 @@ export class User {
   @Column({
     type: 'enum',
     enum: UserRole,
-    default: UserRole.USER,
+    default: UserRole.ADOPTER,
   })
   role: UserRole;
+
+  @Column({ type: 'varchar', nullable: true, length: 150 })
+  shelterName: string | null;
 
   @CreateDateColumn()
   createdAt: Date;

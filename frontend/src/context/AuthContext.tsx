@@ -15,7 +15,8 @@ export interface AuthUser {
   email: string
   phone?: string | null
   profileImage?: string | null
-  role: 'user' | 'admin'
+  role: 'adopter' | 'shelter' | 'admin'
+  shelterName?: string | null
   createdAt?: string
   updatedAt?: string
 }
@@ -25,6 +26,8 @@ export interface RegisterPayload {
   email: string
   password: string
   phone?: string
+  role?: 'adopter' | 'shelter'
+  shelterName?: string
 }
 
 interface AuthContextType {
@@ -95,8 +98,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const register = async (payload: RegisterPayload): Promise<AuthUser> => {
     const { data } = await apiClient.post<{
       message: string
+      access_token?: string
       user: AuthUser
     }>('/auth/register', payload)
+
+    if (data.access_token) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, data.access_token)
+      setToken(data.access_token)
+      setUser(data.user)
+    }
 
     return data.user
   }
