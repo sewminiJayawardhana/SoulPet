@@ -13,15 +13,15 @@ const HeroSection = () => {
   return (
     <section className="bg-page-bg">
 
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-10 lg:py-14">
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* Hero Content */}
           <div>
 
-            <div className="inline-flex items-center gap-2 bg-soft-blue text-primary-dark rounded-full px-4 py-2 text-sm font-medium mb-7">
-              <PawPrint size={17} />
+            <div className="inline-flex items-center gap-1.5 bg-soft-blue text-primary-dark rounded-full px-3 py-1.5 text-xs font-medium mb-5">
+              <PawPrint size={14} />
               Pet Adoption & Smart Matching
             </div>
 
@@ -43,22 +43,22 @@ const HeroSection = () => {
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap gap-4 mb-10">
+            <div className="flex flex-wrap gap-3 mb-8">
 
               <Link
                 to="/find-my-pet"
-                className="inline-flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy text-white rounded-full px-7 py-4 font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy text-white rounded-full px-5 py-2.5 text-sm font-medium transition-colors"
               >
-                <Sparkles size={20} />
+                <Sparkles size={16} />
                 Find Your Match
-                <ArrowRight size={18} />
+                <ArrowRight size={16} />
               </Link>
 
               <Link
                 to="/pets"
-                className="inline-flex items-center justify-center gap-2 bg-white border border-border hover:border-primary text-navy rounded-full px-7 py-4 font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-white border border-border hover:border-primary text-navy rounded-full px-5 py-2.5 text-sm font-medium transition-colors"
               >
-                <Search size={19} />
+                <Search size={16} />
                 Explore Pets
               </Link>
 

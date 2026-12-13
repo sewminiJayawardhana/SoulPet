@@ -34,23 +34,23 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-border">
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
 
-        <div className="flex items-center justify-between h-20 gap-4">
+        <div className="flex items-center justify-between h-16 gap-4">
 
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-3 shrink-0"
+            className="flex items-center gap-2.5 shrink-0"
           >
-            <div className="w-11 h-11 rounded-2xl bg-primary
+            <div className="w-9 h-9 rounded-xl bg-primary
               flex items-center justify-center text-white">
 
-              <PawPrint size={26} />
+              <PawPrint size={20} />
 
             </div>
 
-            <span className="text-2xl font-bold text-navy">
+            <span className="text-xl font-bold text-navy whitespace-nowrap">
               Soul <span className="text-primary">Pet</span>
             </span>
           </Link>
@@ -58,7 +58,7 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-2"
+            className="hidden lg:flex items-center gap-1"
           >
             {navLinks.map((link) => (
               <NavLink
@@ -66,7 +66,7 @@ const Navbar = () => {
                 to={link.path}
                 end={link.path === '/'}
                 className={({ isActive }) =>
-                  `px-5 py-2.5 rounded-full text-sm
+                  `px-3.5 py-2 rounded-full text-sm
                   font-medium whitespace-nowrap
                   transition-colors duration-200 ${
                     isActive
@@ -81,14 +81,14 @@ const Navbar = () => {
           </nav>
 
           {/* Desktop Action Buttons */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
 
             {/* Favorites Button */}
             <NavLink
               to="/favorites"
               aria-label={`Favorites, ${favoriteIds.length} saved pets`}
               className={({ isActive }) =>
-                `relative w-11 h-11 rounded-full
+                `relative w-9 h-9 rounded-full
                 border border-border flex items-center
                 justify-center transition-colors ${
                   isActive
@@ -97,12 +97,12 @@ const Navbar = () => {
                 }`
               }
             >
-              <Heart size={22} />
+              <Heart size={18} />
 
               {/* Favorites Counter */}
               {favoriteIds.length > 0 && (
                 <span className="absolute -top-1 -right-1
-                  min-w-5 h-5 px-1 rounded-full
+                  min-w-4 h-4 px-1 rounded-full
                   bg-primary text-white text-[10px]
                   flex items-center justify-center font-semibold">
 
@@ -111,15 +111,16 @@ const Navbar = () => {
                 </span>
               )}
             </NavLink>
-            
-        {/* Applications Button */}    
+
+            {/* Applications Button */}
             <Link
               to="/my-applications"
               className="hidden lg:inline-flex items-center
-                gap-2 bg-soft-blue text-primary-dark
-                rounded-full px-5 py-3 font-medium"
+                gap-1.5 bg-soft-blue text-primary-dark
+                rounded-full px-3.5 py-2 text-sm font-medium
+                whitespace-nowrap hover:bg-primary/15 transition-colors"
             >
-              <ClipboardList size={19} />
+              <ClipboardList size={16} />
               My Applications
             </Link>
 
@@ -127,12 +128,12 @@ const Navbar = () => {
             <Link
               to="/login"
               className="inline-flex items-center justify-center
-                gap-2 bg-primary-dark text-white
-                px-6 py-3 rounded-full font-medium
+                gap-1.5 bg-primary-dark text-white
+                px-4 py-2 rounded-full font-medium
                 text-sm whitespace-nowrap
                 hover:bg-navy transition-colors"
             >
-              <UserRound size={19} />
+              <UserRound size={16} />
               Sign In
             </Link>
 
@@ -167,8 +168,8 @@ const Navbar = () => {
           id="mobile-navigation"
           aria-label="Mobile navigation"
           className="lg:hidden bg-white border-t
-            border-border px-4 py-5
-            max-h-[calc(100dvh-5rem)] overflow-y-auto"
+            border-border px-4 py-4
+            max-h-[calc(100dvh-4rem)] overflow-y-auto"
         >
           <div className="flex flex-col gap-2">
 
