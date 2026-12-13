@@ -110,16 +110,16 @@ const RegisterPage = () => {
       subtitle="Start your journey towards a loving forever home."
     >
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="space-y-3">
 
         {/* Role Selection */}
         <div>
 
-          <p className="text-sm font-medium text-navy mb-3">
+          <p className="text-xs font-medium text-navy mb-1.5">
             I want to join as
           </p>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2.5">
 
             {roles.map((role) => {
               const Icon = role.icon
@@ -130,24 +130,26 @@ const RegisterPage = () => {
                   type="button"
                   aria-pressed={form.role === role.value}
                   onClick={() => updateField('role', role.value)}
-                  className={`border rounded-2xl p-4 text-center transition-colors ${
+                  className={`border rounded-xl px-3 py-2 flex items-center gap-2.5 text-left transition-colors ${
                     form.role === role.value
                       ? 'bg-soft-blue border-primary'
                       : 'bg-white border-border hover:bg-page-bg'
                   }`}
                 >
                   <Icon
-                    size={25}
-                    className="text-primary mx-auto mb-2"
+                    size={18}
+                    className="text-primary shrink-0"
                   />
 
-                  <p className="font-semibold text-navy">
-                    {role.title}
-                  </p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-navy leading-tight">
+                      {role.title}
+                    </p>
 
-                  <p className="text-xs text-muted mt-1">
-                    {role.description}
-                  </p>
+                    <p className="text-[11px] text-muted leading-tight mt-0.5 truncate">
+                      {role.description}
+                    </p>
+                  </div>
                 </button>
               )
             })}
@@ -221,21 +223,21 @@ const RegisterPage = () => {
 
         <button
           type="submit"
-          className="w-full flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy text-white py-3.5 rounded-full font-medium"
+          className="w-full flex items-center justify-center gap-2 bg-primary-dark hover:bg-navy text-white py-2.5 rounded-full text-sm font-medium transition-colors"
         >
-          <UserPlus size={20} />
+          <UserPlus size={16} />
           Create Account
         </button>
 
         {message && (
-          <p role="status" className="bg-soft-blue rounded-xl p-4 text-sm text-primary-dark">
+          <p role="status" className="bg-soft-blue rounded-xl p-3 text-xs text-primary-dark">
             {message}
           </p>
         )}
 
       </form>
 
-      <p className="text-center text-sm text-muted mt-7">
+      <p className="text-center text-sm text-muted mt-4">
         Already have an account?{' '}
 
         <Link

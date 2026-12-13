@@ -48,23 +48,23 @@ const AuthLayout = ({
       </div>
 
       {/* Right Form Section */}
-      <div className="flex items-center justify-center px-6 py-8 lg:overflow-y-auto">
+      <div className="flex justify-center px-6 py-5 lg:overflow-y-auto">
 
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-sm my-auto">
 
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-primary-dark text-sm mb-5 hover:underline"
+            className="inline-flex items-center gap-1.5 text-primary-dark text-sm mb-3 hover:underline"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={15} />
             Back to Home
           </Link>
 
-          <h1 className="text-2xl xl:text-3xl font-bold text-navy mb-1.5">
+          <h1 className="text-2xl font-bold text-navy mb-1">
             {title}
           </h1>
 
-          <p className="text-muted text-sm mb-6">
+          <p className="text-muted text-sm mb-4">
             {subtitle}
           </p>
 
