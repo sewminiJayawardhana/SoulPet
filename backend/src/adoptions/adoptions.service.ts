@@ -83,7 +83,7 @@ export class AdoptionsService {
   ): Promise<Adoption[]> {
     return this.adoptionRepository.find({
       where: { userId },
-      relations: { pet: true },
+      relations: { user: true, pet: true },
       order: { createdAt: 'DESC' },
     });
   }
@@ -114,18 +114,34 @@ export class AdoptionsService {
     return adoption;
   }
 
-  // Get all applications (Admin)
-  async findAll(): Promise<Adoption[]> {
-    return this.adoptionRepository.find({
-      relations: { user: true, pet: true },
-      order: { createdAt: 'DESC' },
-    });
+  // Get all applications (Admin sees all; Shelter sees applications for its own pets)
+  async findAll(
+    userId?: string,
+    isAdmin = true,
+  ): Promise<Adoption[]> {
+    if (isAdmin || !userId) {
+      return this.adoptionRepository.find({
+        relations: { user: true, pet: true },
+        order: { createdAt: 'DESC' },
+      });
+    }
+
+    return this.adoptionRepository
+      .createQueryBuilder('adoption')
+      .leftJoinAndSelect('adoption.user', 'user')
+      .leftJoinAndSelect('adoption.pet', 'pet')
+      .leftJoin('pet.owner', 'owner')
+      .where('owner.id = :userId', { userId })
+      .orderBy('adoption.createdAt', 'DESC')
+      .getMany();
   }
 
-  // Admin approve or reject application
+  // Admin or Shelter approve or reject application
   async review(
     id: string,
     reviewData: ReviewAdoptionDto,
+    userId?: string,
+    isAdmin = true,
   ): Promise<Adoption> {
     return this.dataSource.transaction(
       async (manager) => {
@@ -151,10 +167,17 @@ export class AdoptionsService {
 
         const pet = await petRepo.findOne({
           where: { id: adoption.petId },
+          relations: { owner: true },
         });
 
         if (!pet) {
           throw new NotFoundException('Pet not found');
+        }
+
+        if (!isAdmin && pet.owner?.id !== userId) {
+          throw new ForbiddenException(
+            'You can only review applications for your own pets',
+          );
         }
 
         if (

@@ -41,7 +41,10 @@ const inputClass =
 const ShelterDashboardPage = () => {
   const { user } = useAuth()
   const { applications, updateStatus } = useAdoption()
-  const { pets, updatePet, deletePet } = usePets()
+  const { pets, refreshPets, updatePet, deletePet } = usePets()
+
+  const [reviewingId, setReviewingId] = useState<string | null>(null)
+  const [reviewError, setReviewError] = useState('')
 
   const [editingPet, setEditingPet] = useState<Pet | null>(null)
   const [editForm, setEditForm] = useState<EditPetForm | null>(null)
@@ -144,6 +147,34 @@ const ShelterDashboardPage = () => {
       }
     } finally {
       setDeleting(false)
+    }
+  }
+
+  const handleReviewApplication = async (
+    applicationId: string,
+    status: 'Approved' | 'Rejected'
+  ) => {
+    setReviewingId(applicationId)
+    setReviewError('')
+
+    try {
+      await updateStatus(applicationId, status)
+      if (status === 'Approved') {
+        await refreshPets()
+      }
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const msg = err.response?.data?.message
+        setReviewError(
+          Array.isArray(msg)
+            ? msg.join('. ')
+            : (msg ?? 'Unable to update application status.')
+        )
+      } else {
+        setReviewError('Unable to update application status.')
+      }
+    } finally {
+      setReviewingId(null)
     }
   }
 
@@ -320,6 +351,12 @@ const ShelterDashboardPage = () => {
               Adoption Requests
             </h2>
 
+            {reviewError && (
+              <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-sm mb-4">
+                {reviewError}
+              </p>
+            )}
+
             <div className="space-y-5">
 
               {applications.map((application) => {
@@ -380,7 +417,7 @@ const ShelterDashboardPage = () => {
 
                       <p>Experience: {application.experience}</p>
 
-                      <p>City: {application.city}</p>
+                      <p>Address: {application.city || application.address}</p>
 
                       <p>Reason: {application.reason}</p>
 
@@ -394,32 +431,34 @@ const ShelterDashboardPage = () => {
 
                         <button
                           type="button"
+                          disabled={reviewingId === application.id}
                           onClick={() =>
-                            updateStatus(
+                            void handleReviewApplication(
                               application.id,
                               'Approved'
                             )
                           }
                           className="flex items-center gap-2
                             bg-green-50 text-green-700
-                            hover:bg-green-100 rounded-xl
+                            hover:bg-green-100 disabled:opacity-60 rounded-xl
                             px-5 py-3 text-sm font-medium"
                         >
                           <CheckCircle size={18} />
-                          Approve
+                          {reviewingId === application.id ? 'Processing...' : 'Approve'}
                         </button>
 
                         <button
                           type="button"
+                          disabled={reviewingId === application.id}
                           onClick={() =>
-                            updateStatus(
+                            void handleReviewApplication(
                               application.id,
                               'Rejected'
                             )
                           }
                           className="flex items-center gap-2
                             bg-red-50 text-red-600
-                            hover:bg-red-100 rounded-xl
+                            hover:bg-red-100 disabled:opacity-60 rounded-xl
                             px-5 py-3 text-sm font-medium"
                         >
                           <XCircle size={18} />

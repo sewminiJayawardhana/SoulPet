@@ -19,7 +19,7 @@ interface AdoptionContextType {
   updateStatus: (
     applicationId: string,
     status: ApplicationStatus
-  ) => void
+  ) => Promise<void>
 }
 
 export const AdoptionContext =

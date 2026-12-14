@@ -66,22 +66,31 @@ export class AdoptionsController {
     );
   }
 
-  // 4. Admin view all applications
+  // 4. Admin or Shelter view applications
   @UseGuards(RolesGuard)
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.SHELTER)
   @Get()
-  findAll() {
-    return this.adoptionsService.findAll();
+  findAll(@Req() req: AuthenticatedRequest) {
+    return this.adoptionsService.findAll(
+      req.user.userId,
+      req.user.role === UserRole.ADMIN,
+    );
   }
 
-  // 5. Admin approve/reject application
+  // 5. Admin or Shelter approve/reject application
   @UseGuards(RolesGuard)
-  @Roles(UserRole.ADMIN)
+  @Roles(UserRole.ADMIN, UserRole.SHELTER)
   @Patch(':id/review')
   review(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() body: ReviewAdoptionDto,
+    @Req() req: AuthenticatedRequest,
   ) {
-    return this.adoptionsService.review(id, body);
+    return this.adoptionsService.review(
+      id,
+      body,
+      req.user.userId,
+      req.user.role === UserRole.ADMIN,
+    );
   }
 }

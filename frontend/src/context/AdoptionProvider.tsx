@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { apiClient } from '../api/client'
@@ -59,31 +59,28 @@ const AdoptionProvider = ({ children }: Props) => {
   const { isAuthenticated, user } = useAuth()
   const [applications, setApplications] = useState<AdoptionApplication[]>([])
 
-  useEffect(() => {
+  const refreshApplications = useCallback(async () => {
     if (!isAuthenticated || !user) {
       setApplications([])
       return
     }
 
-    let cancelled = false
     const endpoint =
-      user.role === 'admin' ? '/adoptions' : '/adoptions/my-applications'
+      user.role === 'admin' || user.role === 'shelter'
+        ? '/adoptions'
+        : '/adoptions/my-applications'
 
-    apiClient
-      .get<BackendAdoption[]>(endpoint)
-      .then(({ data }) => {
-        if (!cancelled) {
-          setApplications(data.map(mapBackendAdoption))
-        }
-      })
-      .catch((error) => {
-        console.error('Unable to load adoption applications', error)
-      })
-
-    return () => {
-      cancelled = true
+    try {
+      const { data } = await apiClient.get<BackendAdoption[]>(endpoint)
+      setApplications(data.map(mapBackendAdoption))
+    } catch (error) {
+      console.error('Unable to load adoption applications', error)
     }
   }, [isAuthenticated, user])
+
+  useEffect(() => {
+    void refreshApplications()
+  }, [refreshApplications])
 
   const hasApplied = (petId: string) => {
     return applications.some(
@@ -137,10 +134,10 @@ const AdoptionProvider = ({ children }: Props) => {
     return true
   }
 
-  const updateStatus = (
+  const updateStatus = async (
     applicationId: string,
     status: ApplicationStatus
-  ) => {
+  ): Promise<void> => {
     const previousApplications = applications
 
     setApplications((previous) =>
@@ -151,14 +148,19 @@ const AdoptionProvider = ({ children }: Props) => {
       )
     )
 
-    apiClient
-      .patch<BackendAdoption>(`/adoptions/${applicationId}/review`, {
-        status: status.toLowerCase(),
-      })
-      .catch((error) => {
-        console.error('Unable to update application status', error)
-        setApplications(previousApplications)
-      })
+    try {
+      await apiClient.patch<BackendAdoption>(
+        `/adoptions/${applicationId}/review`,
+        {
+          status: status.toLowerCase(),
+        }
+      )
+      await refreshApplications()
+    } catch (error) {
+      console.error('Unable to update application status', error)
+      setApplications(previousApplications)
+      throw error
+    }
   }
 
   return (
