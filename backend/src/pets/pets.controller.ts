@@ -24,6 +24,7 @@ import type { Request as ExpressRequest } from 'express';
 
 import { PetsService } from './pets.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { UserRole } from '../users/entities/user.entity.js';
 
 import { CreatePetDto } from './dto/create-pet.dto.js';
 import { UpdatePetDto } from './dto/update-pet.dto.js';
@@ -33,6 +34,7 @@ type AuthenticatedRequest = {
   user: {
     userId: string;
     email: string;
+    role: string;
   };
 };
 
@@ -137,6 +139,7 @@ export class PetsController {
       id,
       updatePetDto,
       req.user.userId,
+      req.user.role === UserRole.ADMIN,
     );
   }
 
@@ -150,6 +153,7 @@ export class PetsController {
     return this.petsService.remove(
       id,
       req.user.userId,
+      req.user.role === UserRole.ADMIN,
     );
   }
 }

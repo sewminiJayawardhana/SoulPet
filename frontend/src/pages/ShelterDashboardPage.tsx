@@ -1,5 +1,7 @@
-
+import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import axios from 'axios'
 
 import {
   PawPrint,
@@ -9,14 +11,141 @@ import {
   LayoutDashboard,
   XCircle,
   PlusCircle,
+  Pencil,
+  Trash2,
+  X,
 } from 'lucide-react'
 
-import { usePets } from '../context/PetContext' // NEW
+import { useAuth } from '../context/AuthContext'
+import { usePets } from '../context/PetContext'
 import { useAdoption } from '../hooks/useAdoption'
+import type { Pet } from '../types/pet'
+
+interface EditPetForm {
+  name: string
+  breed: string
+  ageMonths: string
+  size: Pet['size']
+  energyLevel: Pet['energyLevel']
+  careLevel: Pet['careLevel']
+  location: string
+  status: Pet['status']
+  vaccinated: boolean
+  apartmentFriendly: boolean
+  description: string
+}
+
+const inputClass =
+  'w-full border border-border rounded-xl px-3.5 py-2.5 text-sm bg-white text-navy outline-none focus:border-primary'
 
 const ShelterDashboardPage = () => {
+  const { user } = useAuth()
   const { applications, updateStatus } = useAdoption()
-  const { pets } = usePets() // NEW: Get pets from shared context
+  const { pets, updatePet, deletePet } = usePets()
+
+  const [editingPet, setEditingPet] = useState<Pet | null>(null)
+  const [editForm, setEditForm] = useState<EditPetForm | null>(null)
+  const [deletingPet, setDeletingPet] = useState<Pet | null>(null)
+  const [savingEdit, setSavingEdit] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [petActionError, setPetActionError] = useState('')
+
+  const openEditModal = (pet: Pet) => {
+    setPetActionError('')
+    setEditingPet(pet)
+    setEditForm({
+      name: pet.name,
+      breed: pet.breed,
+      ageMonths: String(pet.ageMonths),
+      size: pet.size,
+      energyLevel: pet.energyLevel,
+      careLevel: pet.careLevel,
+      location: pet.location,
+      status: pet.status,
+      vaccinated: pet.vaccinated,
+      apartmentFriendly: pet.apartmentFriendly,
+      description: pet.description,
+    })
+  }
+
+  const handleEditSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (!editingPet || !editForm) return
+
+    const ageMonths = Number(editForm.ageMonths)
+    if (
+      !editForm.name.trim() ||
+      !editForm.breed.trim() ||
+      !editForm.location.trim() ||
+      !editForm.description.trim() ||
+      !Number.isInteger(ageMonths) ||
+      ageMonths < 0 ||
+      ageMonths > 360
+    ) {
+      setPetActionError('Please complete all fields with a valid age (0–360 months).')
+      return
+    }
+
+    setSavingEdit(true)
+    setPetActionError('')
+
+    try {
+      await updatePet(editingPet.id, {
+        name: editForm.name.trim(),
+        breed: editForm.breed.trim(),
+        ageMonths,
+        size: editForm.size,
+        energyLevel: editForm.energyLevel,
+        careLevel: editForm.careLevel,
+        location: editForm.location.trim(),
+        status: editForm.status,
+        vaccinated: editForm.vaccinated,
+        apartmentFriendly: editForm.apartmentFriendly,
+        description: editForm.description.trim(),
+      })
+
+      setEditingPet(null)
+      setEditForm(null)
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const msg = err.response?.data?.message
+        setPetActionError(
+          Array.isArray(msg)
+            ? msg.join('. ')
+            : (msg ?? 'Unable to update pet.')
+        )
+      } else {
+        setPetActionError('Unable to update pet.')
+      }
+    } finally {
+      setSavingEdit(false)
+    }
+  }
+
+  const handleDeleteConfirm = async () => {
+    if (!deletingPet) return
+
+    setDeleting(true)
+    setPetActionError('')
+
+    try {
+      await deletePet(deletingPet.id)
+      setDeletingPet(null)
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const msg = err.response?.data?.message
+        setPetActionError(
+          Array.isArray(msg)
+            ? msg.join('. ')
+            : (msg ?? 'Unable to delete pet.')
+        )
+      } else {
+        setPetActionError('Unable to delete pet.')
+      }
+    } finally {
+      setDeleting(false)
+    }
+  }
 
   const stats = [
     {
@@ -64,13 +193,13 @@ const ShelterDashboardPage = () => {
               <PawPrint size={24} />
             </div>
 
-            <div>
-              <h2 className="font-bold text-navy">
-                Soul Pet
+            <div className="min-w-0">
+              <h2 className="font-bold text-navy truncate">
+                {user?.shelterName || 'Soul Pet'}
               </h2>
 
               <p className="text-xs text-muted">
-                Shelter Portal
+                {user?.role === 'admin' ? 'Admin Portal' : 'Shelter Portal'}
               </p>
             </div>
 
@@ -99,7 +228,6 @@ const ShelterDashboardPage = () => {
               Manage Pets
             </a>
 
-            {/* Step 6.2 - Add New Pet Navigation */}
             <Link
               to="/shelter/pets/add"
               className="flex items-center gap-3
@@ -138,10 +266,6 @@ const ShelterDashboardPage = () => {
 
             <p className="text-muted mt-2">
               Manage your pets and adoption requests.
-            </p>
-
-            <p className="text-xs text-muted mt-2">
-              Development preview — not a secured shelter account.
             </p>
 
           </div>
@@ -343,7 +467,6 @@ const ShelterDashboardPage = () => {
               rounded-2xl p-5 md:p-7 mt-7 scroll-mt-28"
           >
 
-            {/* Step 6.3 - Updated Listed Pets Header */}
             <div className="flex flex-wrap items-center
               justify-between gap-4 mb-6">
 
@@ -355,14 +478,20 @@ const ShelterDashboardPage = () => {
                 to="/shelter/pets/add"
                 className="inline-flex items-center gap-2
                   bg-primary-dark hover:bg-primary
-                  text-white rounded-full px-5 py-3
+                  text-white rounded-full px-5 py-2.5
                   text-sm font-medium transition-colors"
               >
-                <PlusCircle size={19} />
+                <PlusCircle size={18} />
                 Add New Pet
               </Link>
 
             </div>
+
+            {petActionError && !editingPet && !deletingPet && (
+              <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-sm mb-4">
+                {petActionError}
+              </p>
+            )}
 
             {/* Pet List */}
             <div className="grid grid-cols-1
@@ -380,19 +509,48 @@ const ShelterDashboardPage = () => {
                     src={pet.image}
                     alt={pet.name}
                     className="w-16 h-16 rounded-lg
-                      object-cover shrink-0"
+                      object-cover shrink-0 bg-page-bg"
                   />
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
 
-                    <h3 className="font-bold text-navy">
-                      {pet.name}
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-bold text-navy truncate">
+                        {pet.name}
+                      </h3>
 
-                    <p className="text-sm text-muted">
+                      <span className="text-[11px] bg-soft-blue text-primary-dark px-2 py-0.5 rounded-full shrink-0">
+                        {pet.status}
+                      </span>
+                    </div>
+
+                    <p className="text-sm text-muted truncate">
                       {pet.breed}
                     </p>
 
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => openEditModal(pet)}
+                      aria-label={`Edit ${pet.name}`}
+                      className="p-2 rounded-lg border border-border text-navy hover:bg-soft-blue transition-colors"
+                    >
+                      <Pencil size={15} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPetActionError('')
+                        setDeletingPet(pet)
+                      }}
+                      aria-label={`Delete ${pet.name}`}
+                      className="p-2 rounded-lg border border-border text-red-600 hover:bg-red-50 transition-colors"
+                    >
+                      <Trash2 size={15} />
+                    </button>
                   </div>
 
                 </div>
@@ -406,6 +564,299 @@ const ShelterDashboardPage = () => {
         </main>
 
       </div>
+
+      {/* Edit Pet Modal */}
+      {editingPet && editForm && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="edit-pet-title"
+          className="fixed inset-0 z-50 bg-navy/40 flex items-center justify-center p-4"
+        >
+          <div className="bg-white border border-border rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 id="edit-pet-title" className="text-xl font-bold text-navy">
+                Edit {editingPet.name}
+              </h2>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingPet(null)
+                  setEditForm(null)
+                }}
+                aria-label="Close edit modal"
+                className="p-1.5 rounded-lg text-muted hover:bg-page-bg"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleEditSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-navy mb-1">
+                    Name
+                  </label>
+                  <input
+                    type="text"
+                    value={editForm.name}
+                    onChange={(e) =>
+                      setEditForm({ ...editForm, name: e.target.value })
+                    }
+                    className={inputClass}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-navy mb-1">
+                    Breed
+                  </label>
+                  <input
+                    type="text"
+                    value={editForm.breed}
+                    onChange={(e) =>
+                      setEditForm({ ...editForm, breed: e.target.value })
+                    }
+                    className={inputClass}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-navy mb-1">
+                    Age (months)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={360}
+                    value={editForm.ageMonths}
+                    onChange={(e) =>
+                      setEditForm({ ...editForm, ageMonths: e.target.value })
+                    }
+                    className={inputClass}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-navy mb-1">
+                    Location
+                  </label>
+                  <input
+                    type="text"
+                    value={editForm.location}
+                    onChange={(e) =>
+                      setEditForm({ ...editForm, location: e.target.value })
+                    }
+                    className={inputClass}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-navy mb-1">
+                    Size
+                  </label>
+                  <select
+                    value={editForm.size}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        size: e.target.value as Pet['size'],
+                      })
+                    }
+                    className={inputClass}
+                  >
+                    <option value="Small">Small</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Large">Large</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-navy mb-1">
+                    Status
+                  </label>
+                  <select
+                    value={editForm.status}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        status: e.target.value as Pet['status'],
+                      })
+                    }
+                    className={inputClass}
+                  >
+                    <option value="Available">Available</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Adopted">Adopted</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-navy mb-1">
+                    Energy Level
+                  </label>
+                  <select
+                    value={editForm.energyLevel}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        energyLevel: e.target.value as Pet['energyLevel'],
+                      })
+                    }
+                    className={inputClass}
+                  >
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-navy mb-1">
+                    Care Level
+                  </label>
+                  <select
+                    value={editForm.careLevel}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        careLevel: e.target.value as Pet['careLevel'],
+                      })
+                    }
+                    className={inputClass}
+                  >
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-5 pt-1">
+                <label className="inline-flex items-center gap-2 text-sm text-navy">
+                  <input
+                    type="checkbox"
+                    checked={editForm.vaccinated}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        vaccinated: e.target.checked,
+                      })
+                    }
+                  />
+                  Vaccinated
+                </label>
+
+                <label className="inline-flex items-center gap-2 text-sm text-navy">
+                  <input
+                    type="checkbox"
+                    checked={editForm.apartmentFriendly}
+                    onChange={(e) =>
+                      setEditForm({
+                        ...editForm,
+                        apartmentFriendly: e.target.checked,
+                      })
+                    }
+                  />
+                  Apartment Friendly
+                </label>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-navy mb-1">
+                  Description
+                </label>
+                <textarea
+                  rows={3}
+                  value={editForm.description}
+                  onChange={(e) =>
+                    setEditForm({ ...editForm, description: e.target.value })
+                  }
+                  className={inputClass}
+                  required
+                />
+              </div>
+
+              {petActionError && (
+                <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-xs">
+                  {petActionError}
+                </p>
+              )}
+
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingPet(null)
+                    setEditForm(null)
+                  }}
+                  className="px-5 py-2.5 rounded-full border border-border text-sm font-medium text-navy hover:bg-page-bg"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={savingEdit}
+                  className="px-5 py-2.5 rounded-full bg-primary-dark hover:bg-navy disabled:opacity-60 text-white text-sm font-medium"
+                >
+                  {savingEdit ? 'Saving...' : 'Save Changes'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {deletingPet && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-pet-title"
+          className="fixed inset-0 z-50 bg-navy/40 flex items-center justify-center p-4"
+        >
+          <div className="bg-white border border-border rounded-2xl max-w-md w-full p-6">
+            <h2 id="delete-pet-title" className="text-lg font-bold text-navy mb-2">
+              Delete {deletingPet.name}?
+            </h2>
+
+            <p className="text-sm text-muted mb-5">
+              This will permanently remove {deletingPet.name} from the platform.
+            </p>
+
+            {petActionError && (
+              <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-xs mb-4">
+                {petActionError}
+              </p>
+            )}
+
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setDeletingPet(null)}
+                className="px-5 py-2.5 rounded-full border border-border text-sm font-medium text-navy hover:bg-page-bg"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={handleDeleteConfirm}
+                className="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white text-sm font-medium"
+              >
+                {deleting ? 'Deleting...' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </section>
   )

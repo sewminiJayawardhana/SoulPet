@@ -106,6 +106,7 @@ export class PetsService {
     id: string,
     petData: UpdatePetDto,
     userId: string,
+    isAdmin = false,
   ): Promise<Pet> {
     const pet = await this.petRepository.findOne({
       where: { id },
@@ -116,7 +117,7 @@ export class PetsService {
       throw new NotFoundException('Pet not found');
     }
 
-    if (pet.owner.id !== userId) {
+    if (!isAdmin && pet.owner?.id !== userId) {
       throw new ForbiddenException(
         'You cannot update this pet',
       );
@@ -131,6 +132,7 @@ export class PetsService {
   async remove(
     id: string,
     userId: string,
+    isAdmin = false,
   ): Promise<void> {
     const pet = await this.petRepository.findOne({
       where: { id },
@@ -141,7 +143,7 @@ export class PetsService {
       throw new NotFoundException('Pet not found');
     }
 
-    if (pet.owner.id !== userId) {
+    if (!isAdmin && pet.owner?.id !== userId) {
       throw new ForbiddenException(
         'You cannot delete this pet',
       );

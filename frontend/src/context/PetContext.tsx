@@ -109,6 +109,55 @@ const mapFrontendPetToCreatePayload = (pet: Omit<Pet, 'id' | 'createdAt'>) => {
   return payload
 }
 
+const mapFrontendUpdatesToPayload = (
+  updates: Partial<Omit<Pet, 'id' | 'createdAt'>>
+) => {
+  const payload: Record<string, unknown> = {}
+
+  if (updates.name !== undefined) payload.name = updates.name
+  if (updates.species !== undefined) payload.species = updates.species
+  if (updates.breed !== undefined) payload.breed = updates.breed
+  if (updates.ageMonths !== undefined) {
+    payload.age = Math.min(30, Math.max(0, Math.floor(updates.ageMonths / 12)))
+    payload.ageMonths = Math.min(360, Math.max(0, Math.round(updates.ageMonths)))
+  }
+  if (updates.gender !== undefined) payload.gender = updates.gender.toLowerCase()
+  if (updates.size !== undefined) payload.size = updates.size.toLowerCase()
+  if (updates.description !== undefined) payload.description = updates.description
+  if (updates.location !== undefined) payload.location = updates.location
+  if (updates.vaccinated !== undefined) payload.vaccinated = updates.vaccinated
+  if (updates.neutered !== undefined) payload.neutered = updates.neutered
+  if (updates.houseTrained !== undefined) payload.houseTrained = updates.houseTrained
+  if (updates.apartmentFriendly !== undefined) {
+    payload.apartmentFriendly = updates.apartmentFriendly
+  }
+  if (updates.goodWithChildren !== undefined) {
+    payload.goodWithChildren = updates.goodWithChildren
+  }
+  if (updates.goodWithDogs !== undefined) payload.goodWithDogs = updates.goodWithDogs
+  if (updates.goodWithCats !== undefined) payload.goodWithCats = updates.goodWithCats
+  if (updates.energyLevel !== undefined) {
+    payload.energyLevel = updates.energyLevel.toLowerCase()
+  }
+  if (updates.careLevel !== undefined) {
+    payload.careLevel = updates.careLevel.toLowerCase()
+  }
+  if (updates.experienceRequired !== undefined) {
+    payload.experienceRequired = updates.experienceRequired.toLowerCase()
+  }
+  if (updates.shelterName !== undefined) {
+    payload.shelterName = updates.shelterName || undefined
+  }
+  if (updates.status !== undefined) {
+    payload.adoptionStatus = updates.status.toLowerCase()
+  }
+  if (updates.image && /^https?:\/\//.test(updates.image)) {
+    payload.imageUrl = updates.image
+  }
+
+  return payload
+}
+
 // Context data structure
 interface PetContextType {
   pets: Pet[]
@@ -116,6 +165,11 @@ interface PetContextType {
   error: string | null
   refreshPets: () => Promise<void>
   addPet: (pet: Omit<Pet, 'id' | 'createdAt'>) => Promise<Pet>
+  updatePet: (
+    id: string,
+    updates: Partial<Omit<Pet, 'id' | 'createdAt'>>
+  ) => Promise<Pet>
+  deletePet: (id: string) => Promise<void>
 }
 
 const PetContext = createContext<PetContextType | undefined>(undefined)
@@ -162,8 +216,38 @@ export const PetProvider = ({ children }: PetProviderProps) => {
     return createdPet
   }
 
+  const updatePet = async (
+    id: string,
+    updates: Partial<Omit<Pet, 'id' | 'createdAt'>>
+  ): Promise<Pet> => {
+    const { data } = await apiClient.patch<BackendPet>(
+      `/pets/${id}`,
+      mapFrontendUpdatesToPayload(updates)
+    )
+    const updatedPet = mapBackendPet(data)
+    setPets((previousPets) =>
+      previousPets.map((pet) => (pet.id === id ? updatedPet : pet))
+    )
+    return updatedPet
+  }
+
+  const deletePet = async (id: string): Promise<void> => {
+    await apiClient.delete(`/pets/${id}`)
+    setPets((previousPets) => previousPets.filter((pet) => pet.id !== id))
+  }
+
   return (
-    <PetContext.Provider value={{ pets, loading, error, refreshPets, addPet }}>
+    <PetContext.Provider
+      value={{
+        pets,
+        loading,
+        error,
+        refreshPets,
+        addPet,
+        updatePet,
+        deletePet,
+      }}
+    >
       {children}
     </PetContext.Provider>
   )
