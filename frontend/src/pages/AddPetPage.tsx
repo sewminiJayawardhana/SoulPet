@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 
 import { Link } from 'react-router-dom'
+import axios from 'axios'
 
 import {
   ArrowLeft,
@@ -21,34 +22,13 @@ import {
   CheckCircle,
 } from 'lucide-react'
 
+import { apiClient } from '../api/client'
+import { useAuth } from '../context/AuthContext'
 import { usePets } from '../context/PetContext'
 import type {
   PetFormData,
   Compatibility,
 } from '../types/petForm'
-
-
-// NEW: Convert selected image into a Data URL.
-// This allows the image to be saved in localStorage.
-const fileToDataUrl = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        resolve(reader.result)
-      } else {
-        reject(new Error('Unable to read image file.'))
-      }
-    }
-
-    reader.onerror = () => {
-      reject(new Error('Image conversion failed.'))
-    }
-
-    reader.readAsDataURL(file)
-  })
-}
 
 // NEW: Convert form compatibility values into Pet interface values.
 const toBooleanOrNull = (
@@ -103,6 +83,7 @@ const sectionClass = `
 const AddPetPage = () => {
 
   const { addPet } = usePets()
+  const { user } = useAuth()
   
   const [form, setForm] =
     useState<PetFormData>(initialForm)
@@ -113,6 +94,7 @@ const AddPetPage = () => {
   const [imagePreview, setImagePreview] =
     useState('')
 
+  const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [imageError, setImageError] = useState('')
   const [success, setSuccess] = useState(false)
@@ -247,15 +229,25 @@ const handleSubmit = async (
     return
   }
 
-  try {
-    // NEW: Convert the image File into a persistent string.
-    const imageDataUrl = await fileToDataUrl(imageFile)
+  setSubmitting(true)
+  setError('')
 
-    // NEW: Create an object matching the Pet interface.
+  try {
+    const formData = new FormData()
+    formData.append('file', imageFile)
+
+    const { data: uploadResult } = await apiClient.post<{ imageUrl: string }>(
+      '/pets/upload-image',
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      }
+    )
+
     const petData = {
       name: form.name.trim(),
-
-      // NEW: Pet interface uses lowercase species values.
       species: form.type.toLowerCase() as 'dog' | 'cat',
 
       breed: form.breed.trim(),
@@ -267,17 +259,11 @@ const handleSubmit = async (
       careLevel: form.careLevel as 'Low' | 'Medium' | 'High',
 
       location: form.location.trim(),
-
-      // NEW: Save the converted image string, not the File object.
-      image: imageDataUrl,
+      image: uploadResult.imageUrl,
 
       description: form.description.trim(),
-
-      // NEW: Convert Yes/No/Unknown values into boolean values.
       vaccinated: form.vaccinated === 'Yes',
 
-      // These fields are not currently collected by this form.
-      // They use temporary default values until the form is extended.
       neutered: false,
       houseTrained: false,
 
@@ -289,21 +275,15 @@ const handleSubmit = async (
       experienceRequired: form.experienceRequired as
         'Beginner' | 'Experienced',
 
-      // Required fields in the Pet interface.
-      shelterName: 'Not specified',
-
-      // NEW: Pet interface uses status, not adoptionStatus.
+      shelterName: user?.shelterName || 'Soul Pet Shelter',
       status: 'Available' as const,
     }
 
-    // NEW: Add the pet to the shared PetContext.
-    // PetContext generates the id and createdAt values.
-    addPet(petData)
+    await addPet(petData)
 
     setError('')
     setSuccess(true)
 
-    // NEW: Clear the form after successfully adding the pet.
     setForm(initialForm)
     setImageFile(null)
 
@@ -311,9 +291,20 @@ const handleSubmit = async (
       fileInputRef.current.value = ''
     }
 
-  } catch (error) {
-    console.error('Error adding pet:', error)
-    setError('Unable to save pet. Please try again.')
+  } catch (err) {
+    console.error('Error adding pet:', err)
+    if (axios.isAxiosError(err)) {
+      const msg = err.response?.data?.message
+      setError(
+        Array.isArray(msg)
+          ? msg.join('. ')
+          : (msg ?? 'Unable to save pet. Please try again.')
+      )
+    } else {
+      setError('Unable to save pet. Please try again.')
+    }
+  } finally {
+    setSubmitting(false)
   }
 }
 
@@ -996,14 +987,15 @@ const handleSubmit = async (
 
             <button
               type="submit"
+              disabled={submitting}
               className="inline-flex items-center
                 justify-center gap-2 bg-primary-dark
-                hover:bg-primary text-white
+                hover:bg-primary disabled:opacity-60 text-white
                 rounded-full px-8 py-3.5
                 font-medium transition-colors"
             >
               <PlusCircle size={20} />
-              Add Pet
+              {submitting ? 'Adding Pet...' : 'Add Pet'}
             </button>
 
           </div>

@@ -115,7 +115,7 @@ interface PetContextType {
   loading: boolean
   error: string | null
   refreshPets: () => Promise<void>
-  addPet: (pet: Omit<Pet, 'id' | 'createdAt'>) => void
+  addPet: (pet: Omit<Pet, 'id' | 'createdAt'>) => Promise<Pet>
 }
 
 const PetContext = createContext<PetContextType | undefined>(undefined)
@@ -152,16 +152,14 @@ export const PetProvider = ({ children }: PetProviderProps) => {
     void refreshPets()
   }, [refreshPets])
 
-  const addPet = (newPet: Omit<Pet, 'id' | 'createdAt'>) => {
-    void apiClient
-      .post<BackendPet>('/pets', mapFrontendPetToCreatePayload(newPet))
-      .then(({ data }) => {
-        setPets((previousPets) => [mapBackendPet(data), ...previousPets])
-      })
-      .catch((err) => {
-        console.error('Error adding pet:', err)
-        setError('Failed to add pet.')
-      })
+  const addPet = async (newPet: Omit<Pet, 'id' | 'createdAt'>): Promise<Pet> => {
+    const { data } = await apiClient.post<BackendPet>(
+      '/pets',
+      mapFrontendPetToCreatePayload(newPet)
+    )
+    const createdPet = mapBackendPet(data)
+    setPets((previousPets) => [createdPet, ...previousPets])
+    return createdPet
   }
 
   return (

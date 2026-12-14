@@ -61,7 +61,7 @@ export class CreatePetDto {
   location: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false })
   imageUrl?: string;
 
   @IsOptional()
