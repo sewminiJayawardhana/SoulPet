@@ -90,8 +90,8 @@ export class Pet {
   @Column({ length: 150 })
   location: string;
 
-  @Column({ nullable: true })
-  imageUrl: string;
+  @Column({ type: 'text', nullable: true })
+  imageUrl: string | null;
 
   @Column({ type: 'text', nullable: true })
   healthStatus: string;

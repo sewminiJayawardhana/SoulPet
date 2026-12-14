@@ -8,8 +8,8 @@ import {
   Max,
   IsOptional,
   IsBoolean,
-  IsUrl,
   MaxLength,
+  Matches,
 } from 'class-validator';
 
 import {
@@ -61,7 +61,10 @@ export class CreatePetDto {
   location: string;
 
   @IsOptional()
-  @IsUrl({ require_tld: false })
+  @IsString()
+  @Matches(/^(https?:\/\/.+|data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+)$/i, {
+    message: 'imageUrl must be a valid HTTP(S) URL or Base64 image data URL',
+  })
   imageUrl?: string;
 
   @IsOptional()

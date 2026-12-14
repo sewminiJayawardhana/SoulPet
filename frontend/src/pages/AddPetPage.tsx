@@ -22,13 +22,32 @@ import {
   CheckCircle,
 } from 'lucide-react'
 
-import { apiClient } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import { usePets } from '../context/PetContext'
 import type {
   PetFormData,
   Compatibility,
 } from '../types/petForm'
+
+const fileToDataUrl = (file: File): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result)
+      } else {
+        reject(new Error('Unable to read image file.'))
+      }
+    }
+
+    reader.onerror = () => {
+      reject(new Error('Image conversion failed.'))
+    }
+
+    reader.readAsDataURL(file)
+  })
+}
 
 // NEW: Convert form compatibility values into Pet interface values.
 const toBooleanOrNull = (
@@ -233,18 +252,7 @@ const handleSubmit = async (
   setError('')
 
   try {
-    const formData = new FormData()
-    formData.append('file', imageFile)
-
-    const { data: uploadResult } = await apiClient.post<{ imageUrl: string }>(
-      '/pets/upload-image',
-      formData,
-      {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      }
-    )
+    const imageDataUrl = await fileToDataUrl(imageFile)
 
     const petData = {
       name: form.name.trim(),
@@ -259,7 +267,7 @@ const handleSubmit = async (
       careLevel: form.careLevel as 'Low' | 'Medium' | 'High',
 
       location: form.location.trim(),
-      image: uploadResult.imageUrl,
+      image: imageDataUrl,
 
       description: form.description.trim(),
       vaccinated: form.vaccinated === 'Yes',

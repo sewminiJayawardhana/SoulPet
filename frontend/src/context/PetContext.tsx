@@ -78,6 +78,9 @@ const mapBackendPet = (pet: BackendPet): Pet => ({
   createdAt: pet.createdAt,
 })
 
+const isValidImageUrl = (value?: string): value is string =>
+  Boolean(value && (/^https?:\/\//.test(value) || value.startsWith('data:image/')))
+
 const mapFrontendPetToCreatePayload = (pet: Omit<Pet, 'id' | 'createdAt'>) => {
   const payload: Record<string, unknown> = {
     name: pet.name,
@@ -102,7 +105,7 @@ const mapFrontendPetToCreatePayload = (pet: Omit<Pet, 'id' | 'createdAt'>) => {
     shelterName: pet.shelterName || undefined,
   }
 
-  if (pet.image && /^https?:\/\//.test(pet.image)) {
+  if (isValidImageUrl(pet.image)) {
     payload.imageUrl = pet.image
   }
 
@@ -151,7 +154,7 @@ const mapFrontendUpdatesToPayload = (
   if (updates.status !== undefined) {
     payload.adoptionStatus = updates.status.toLowerCase()
   }
-  if (updates.image && /^https?:\/\//.test(updates.image)) {
+  if (isValidImageUrl(updates.image)) {
     payload.imageUrl = updates.image
   }
 
