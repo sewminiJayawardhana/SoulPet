@@ -1,5 +1,4 @@
 
-import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import {
@@ -36,9 +35,6 @@ const PetDetailsPage = () => {
   const { pets } = usePets()
 
   const { isFavorite, toggleFavorite } = useFavorites()
-
-  const [showAdoptionNotice, setShowAdoptionNotice] =
-    useState(false)
 
   const { hasApplied } = useAdoption()
 
@@ -133,24 +129,6 @@ const PetDetailsPage = () => {
         >
           <ArrowLeft size={20} />
           Back to Browse Pets
-        </Link>
-
-        <Link
-          to={
-            hasApplied(String(pet.id))
-              ? '/my-applications'
-              : `/adopt/${pet.id}`
-          }
-          className="w-full flex items-center justify-center
-            gap-3 bg-primary-dark hover:bg-primary
-            text-white rounded-full py-4
-            font-medium transition-colors"
-        >
-          <Heart size={20} />
-
-          {hasApplied(String(pet.id))
-            ? 'View My Application'
-            : 'Apply to Adopt'}
         </Link>
 
         {/* Main Pet Information */}
@@ -253,24 +231,29 @@ const PetDetailsPage = () => {
             </div>
 
             {/* Adoption Button */}
-            <button
-              type="button"
-              disabled={pet.status !== 'Available'}
-              onClick={() => setShowAdoptionNotice(true)}
-              className="w-full flex items-center justify-center gap-3 bg-primary-dark hover:bg-navy disabled:opacity-50 text-white rounded-full py-4 font-medium transition-colors"
-            >
-              <PawPrint size={22} />
-              Apply for Adoption
-            </button>
-
-            {showAdoptionNotice && (
-              <p
-                role="status"
-                className="mt-4 bg-soft-blue rounded-xl p-4 text-sm text-primary-dark"
+            {pet.status !== 'Available' && !hasApplied(String(pet.id)) ? (
+              <button
+                type="button"
+                disabled
+                className="w-full flex items-center justify-center gap-3 bg-primary-dark opacity-50 text-white rounded-full py-4 font-medium cursor-not-allowed"
               >
-                Adoption applications will be available
-                after the adoption module is implemented.
-              </p>
+                <PawPrint size={22} />
+                {pet.status === 'Adopted' ? 'Already Adopted' : 'Adoption Pending'}
+              </button>
+            ) : (
+              <Link
+                to={
+                  hasApplied(String(pet.id))
+                    ? '/my-applications'
+                    : `/adopt/${pet.id}`
+                }
+                className="w-full flex items-center justify-center gap-3 bg-primary-dark hover:bg-navy text-white rounded-full py-4 font-medium transition-colors"
+              >
+                <PawPrint size={22} />
+                {hasApplied(String(pet.id))
+                  ? 'View My Application'
+                  : 'Apply for Adoption'}
+              </Link>
             )}
 
           </div>
