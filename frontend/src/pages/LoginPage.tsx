@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import axios from 'axios'
 import { Mail, Lock, LogIn } from 'lucide-react'
 
 import AuthLayout from '../layouts/AuthLayout'
 import AuthInput from '../components/auth/AuthInput'
 import { useAuth } from '../context/AuthContext'
+import { useToast } from '../context/ToastContext'
+import { getErrorMessage } from '../utils/getErrorMessage'
 
 const LoginPage = () => {
   const navigate = useNavigate()
   const { login } = useAuth()
+  const toast = useToast()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -20,12 +22,8 @@ const LoginPage = () => {
     Record<string, string>
   >({})
 
-  const [apiError, setApiError] = useState('')
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-
-    setApiError('')
 
     const newErrors: Record<string, string> = {}
 
@@ -49,22 +47,14 @@ const LoginPage = () => {
 
     try {
       const user = await login(email.trim().toLowerCase(), password)
+      toast.success('Signed in successfully!')
       navigate(
         user.role === 'shelter' || user.role === 'admin'
           ? '/shelter/dashboard'
           : '/'
       )
     } catch (err) {
-      if (axios.isAxiosError(err)) {
-        const message = err.response?.data?.message
-        setApiError(
-          Array.isArray(message)
-            ? message.join('. ')
-            : (message ?? 'Invalid email or password.')
-        )
-      } else {
-        setApiError('Unable to sign in. Please try again.')
-      }
+      toast.error(getErrorMessage(err, 'Invalid email or password.'))
     } finally {
       setSubmitting(false)
     }
@@ -110,12 +100,6 @@ const LoginPage = () => {
           <LogIn size={16} />
           {submitting ? 'Signing In...' : 'Sign In'}
         </button>
-
-        {apiError && (
-          <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-xs">
-            {apiError}
-          </p>
-        )}
 
       </form>
 

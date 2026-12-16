@@ -8,6 +8,8 @@ import {
 } from 'react'
 
 import { apiClient } from '../api/client'
+import { useToast } from './ToastContext'
+import { getErrorMessage } from '../utils/getErrorMessage'
 import type { Pet } from '../types/pet'
 
 interface BackendPet {
@@ -182,6 +184,7 @@ interface PetProviderProps {
 }
 
 export const PetProvider = ({ children }: PetProviderProps) => {
+  const toast = useToast()
   const [pets, setPets] = useState<Pet[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
@@ -198,12 +201,13 @@ export const PetProvider = ({ children }: PetProviderProps) => {
       const list = Array.isArray(data) ? data : data.data
       setPets(list.map(mapBackendPet))
     } catch (err) {
-      console.error('Error loading pets:', err)
-      setError('Failed to load pets from server.')
+      const msg = getErrorMessage(err, 'Failed to load pets from server.')
+      setError(msg)
+      toast.error(msg)
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [toast])
 
   useEffect(() => {
     void refreshPets()

@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 
 import { Link } from 'react-router-dom'
-import axios from 'axios'
 
 import {
   ArrowLeft,
@@ -19,11 +18,12 @@ import {
   Users,
   PlusCircle,
   X,
-  CheckCircle,
 } from 'lucide-react'
 
 import { useAuth } from '../context/AuthContext'
 import { usePets } from '../context/PetContext'
+import { useToast } from '../context/ToastContext'
+import { getErrorMessage } from '../utils/getErrorMessage'
 import type {
   PetFormData,
   Compatibility,
@@ -103,6 +103,7 @@ const AddPetPage = () => {
 
   const { addPet } = usePets()
   const { user } = useAuth()
+  const toast = useToast()
   
   const [form, setForm] =
     useState<PetFormData>(initialForm)
@@ -114,9 +115,7 @@ const AddPetPage = () => {
     useState('')
 
   const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState('')
   const [imageError, setImageError] = useState('')
-  const [success, setSuccess] = useState(false)
 
   const fileInputRef =
     useRef<HTMLInputElement>(null)
@@ -130,9 +129,6 @@ const AddPetPage = () => {
       ...previous,
       [field]: value,
     }))
-
-    setError('')
-    setSuccess(false)
   }
 
   // Create and clean up image preview
@@ -165,8 +161,6 @@ const AddPetPage = () => {
       'image/webp',
     ]
 
-    setSuccess(false)
-
     if (!allowedTypes.includes(file.type)) {
       setImageError(
         'Please select a JPG, PNG or WEBP image.'
@@ -185,14 +179,12 @@ const AddPetPage = () => {
 
     setImageFile(file)
     setImageError('')
-    setError('')
   }
 
   // Remove selected photo
   const removeImage = () => {
     setImageFile(null)
     setImageError('')
-    setSuccess(false)
 
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
@@ -206,7 +198,7 @@ const handleSubmit = async (
   event.preventDefault()
 
   if (!imageFile) {
-    setError('Please upload a pet photo.')
+    toast.error('Please upload a pet photo.')
     return
   }
 
@@ -221,7 +213,7 @@ const handleSubmit = async (
     !form.experienceRequired ||
     !form.description.trim()
   ) {
-    setError('Please complete all required fields.')
+    toast.error('Please complete all required fields.')
     return
   }
 
@@ -234,7 +226,7 @@ const handleSubmit = async (
     age < 0 ||
     age > 360
   ) {
-    setError('Please enter a valid age in months.')
+    toast.error('Please enter a valid age in months.')
     return
   }
 
@@ -244,12 +236,11 @@ const handleSubmit = async (
     activity < 0 ||
     activity > 1440
   ) {
-    setError('Please enter valid daily activity minutes.')
+    toast.error('Please enter valid daily activity minutes.')
     return
   }
 
   setSubmitting(true)
-  setError('')
 
   try {
     const imageDataUrl = await fileToDataUrl(imageFile)
@@ -289,8 +280,7 @@ const handleSubmit = async (
 
     await addPet(petData)
 
-    setError('')
-    setSuccess(true)
+    toast.success('Pet added successfully!')
 
     setForm(initialForm)
     setImageFile(null)
@@ -300,17 +290,7 @@ const handleSubmit = async (
     }
 
   } catch (err) {
-    console.error('Error adding pet:', err)
-    if (axios.isAxiosError(err)) {
-      const msg = err.response?.data?.message
-      setError(
-        Array.isArray(msg)
-          ? msg.join('. ')
-          : (msg ?? 'Unable to save pet. Please try again.')
-      )
-    } else {
-      setError('Unable to save pet. Please try again.')
-    }
+    toast.error(getErrorMessage(err, 'Unable to save pet. Please try again.'))
   } finally {
     setSubmitting(false)
   }
@@ -942,41 +922,6 @@ const handleSubmit = async (
             </div>
 
           </div>
-
-          {/* Error Message */}
-          {error && (
-            <div
-              role="alert"
-              className="bg-red-50 border border-red-200
-                text-red-600 rounded-xl p-4 text-sm"
-            >
-              {error}
-            </div>
-          )}
-
-          {/* Success Message */}
-          {success && (
-            <div
-              role="status"
-              className="flex items-start gap-3
-                bg-green-50 border border-green-200
-                text-green-700 rounded-xl p-4 text-sm"
-            >
-              <CheckCircle size={21} className="shrink-0" />
-
-              <div>
-                {/* UPDATED: Show actual save success message. */}
-                  <p className="font-semibold">
-                    Pet added successfully!
-                  </p>
-
-                  <p className="mt-1">
-                    The pet is now available in the shared pet list.
-                  </p>
-              </div>
-
-            </div>
-          )}
 
           {/* Form Actions */}
           <div className="flex flex-col-reverse

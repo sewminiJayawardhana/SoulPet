@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import axios from 'axios'
 
 import {
   PawPrint,
@@ -18,7 +17,9 @@ import {
 
 import { useAuth } from '../context/AuthContext'
 import { usePets } from '../context/PetContext'
+import { useToast } from '../context/ToastContext'
 import { useAdoption } from '../hooks/useAdoption'
+import { getErrorMessage } from '../utils/getErrorMessage'
 import type { Pet } from '../types/pet'
 
 interface EditPetForm {
@@ -42,19 +43,17 @@ const ShelterDashboardPage = () => {
   const { user } = useAuth()
   const { applications, updateStatus } = useAdoption()
   const { pets, refreshPets, updatePet, deletePet } = usePets()
+  const toast = useToast()
 
   const [reviewingId, setReviewingId] = useState<string | null>(null)
-  const [reviewError, setReviewError] = useState('')
 
   const [editingPet, setEditingPet] = useState<Pet | null>(null)
   const [editForm, setEditForm] = useState<EditPetForm | null>(null)
   const [deletingPet, setDeletingPet] = useState<Pet | null>(null)
   const [savingEdit, setSavingEdit] = useState(false)
   const [deleting, setDeleting] = useState(false)
-  const [petActionError, setPetActionError] = useState('')
 
   const openEditModal = (pet: Pet) => {
-    setPetActionError('')
     setEditingPet(pet)
     setEditForm({
       name: pet.name,
@@ -85,12 +84,11 @@ const ShelterDashboardPage = () => {
       ageMonths < 0 ||
       ageMonths > 360
     ) {
-      setPetActionError('Please complete all fields with a valid age (0–360 months).')
+      toast.error('Please complete all fields with a valid age (0–360 months).')
       return
     }
 
     setSavingEdit(true)
-    setPetActionError('')
 
     try {
       await updatePet(editingPet.id, {
@@ -107,19 +105,11 @@ const ShelterDashboardPage = () => {
         description: editForm.description.trim(),
       })
 
+      toast.success(`${editForm.name.trim()} updated successfully.`)
       setEditingPet(null)
       setEditForm(null)
     } catch (err) {
-      if (axios.isAxiosError(err)) {
-        const msg = err.response?.data?.message
-        setPetActionError(
-          Array.isArray(msg)
-            ? msg.join('. ')
-            : (msg ?? 'Unable to update pet.')
-        )
-      } else {
-        setPetActionError('Unable to update pet.')
-      }
+      toast.error(getErrorMessage(err, 'Unable to update pet.'))
     } finally {
       setSavingEdit(false)
     }
@@ -129,22 +119,14 @@ const ShelterDashboardPage = () => {
     if (!deletingPet) return
 
     setDeleting(true)
-    setPetActionError('')
 
     try {
+      const deletedName = deletingPet.name
       await deletePet(deletingPet.id)
+      toast.success(`${deletedName} deleted successfully.`)
       setDeletingPet(null)
     } catch (err) {
-      if (axios.isAxiosError(err)) {
-        const msg = err.response?.data?.message
-        setPetActionError(
-          Array.isArray(msg)
-            ? msg.join('. ')
-            : (msg ?? 'Unable to delete pet.')
-        )
-      } else {
-        setPetActionError('Unable to delete pet.')
-      }
+      toast.error(getErrorMessage(err, 'Unable to delete pet.'))
     } finally {
       setDeleting(false)
     }
@@ -155,24 +137,19 @@ const ShelterDashboardPage = () => {
     status: 'Approved' | 'Rejected'
   ) => {
     setReviewingId(applicationId)
-    setReviewError('')
 
     try {
       await updateStatus(applicationId, status)
       if (status === 'Approved') {
         await refreshPets()
       }
+      toast.success(
+        status === 'Approved'
+          ? 'Adoption request approved!'
+          : 'Adoption request rejected.'
+      )
     } catch (err) {
-      if (axios.isAxiosError(err)) {
-        const msg = err.response?.data?.message
-        setReviewError(
-          Array.isArray(msg)
-            ? msg.join('. ')
-            : (msg ?? 'Unable to update application status.')
-        )
-      } else {
-        setReviewError('Unable to update application status.')
-      }
+      toast.error(getErrorMessage(err, 'Unable to update application status.'))
     } finally {
       setReviewingId(null)
     }
@@ -351,12 +328,6 @@ const ShelterDashboardPage = () => {
               Adoption Requests
             </h2>
 
-            {reviewError && (
-              <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-sm mb-4">
-                {reviewError}
-              </p>
-            )}
-
             <div className="space-y-5">
 
               {applications.map((application) => {
@@ -526,12 +497,6 @@ const ShelterDashboardPage = () => {
 
             </div>
 
-            {petActionError && !editingPet && !deletingPet && (
-              <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-sm mb-4">
-                {petActionError}
-              </p>
-            )}
-
             {/* Pet List */}
             <div className="grid grid-cols-1
               sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -581,10 +546,7 @@ const ShelterDashboardPage = () => {
 
                     <button
                       type="button"
-                      onClick={() => {
-                        setPetActionError('')
-                        setDeletingPet(pet)
-                      }}
+                      onClick={() => setDeletingPet(pet)}
                       aria-label={`Delete ${pet.name}`}
                       className="p-2 rounded-lg border border-border text-red-600 hover:bg-red-50 transition-colors"
                     >
@@ -821,12 +783,6 @@ const ShelterDashboardPage = () => {
                 />
               </div>
 
-              {petActionError && (
-                <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-xs">
-                  {petActionError}
-                </p>
-              )}
-
               <div className="flex justify-end gap-3 pt-2">
                 <button
                   type="button"
@@ -868,12 +824,6 @@ const ShelterDashboardPage = () => {
             <p className="text-sm text-muted mb-5">
               This will permanently remove {deletingPet.name} from the platform.
             </p>
-
-            {petActionError && (
-              <p role="alert" className="bg-red-50 text-red-600 rounded-xl p-3 text-xs mb-4">
-                {petActionError}
-              </p>
-            )}
 
             <div className="flex justify-end gap-3">
               <button

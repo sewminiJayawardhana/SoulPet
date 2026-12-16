@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 
 import { apiClient } from '../api/client'
 import { useAuth } from './AuthContext'
+import { useToast } from './ToastContext'
+import { getErrorMessage } from '../utils/getErrorMessage'
 import { FavoritesContext } from './FavoritesContext'
 
 interface BackendFavorite {
@@ -18,6 +20,7 @@ interface Props {
 
 const FavoritesProvider = ({ children }: Props) => {
   const { isAuthenticated } = useAuth()
+  const toast = useToast()
   const [favoriteIds, setFavoriteIds] = useState<string[]>([])
 
   useEffect(() => {
@@ -36,7 +39,7 @@ const FavoritesProvider = ({ children }: Props) => {
         }
       })
       .catch((error) => {
-        console.error('Unable to load favorites', error)
+        toast.error(getErrorMessage(error, 'Unable to load favorites.'))
       })
 
     return () => {
@@ -45,7 +48,10 @@ const FavoritesProvider = ({ children }: Props) => {
   }, [isAuthenticated])
 
   const toggleFavorite = (petId: string) => {
-    if (!isAuthenticated) return
+    if (!isAuthenticated) {
+      toast.info('Please sign in to save favorites.')
+      return
+    }
 
     const alreadyFavorite = favoriteIds.includes(petId)
 
@@ -59,14 +65,20 @@ const FavoritesProvider = ({ children }: Props) => {
       ? apiClient.delete(`/favorites/${petId}`)
       : apiClient.post(`/favorites/${petId}`)
 
-    request.catch((error) => {
-      console.error('Unable to update favorite', error)
-      setFavoriteIds((previous) =>
-        alreadyFavorite
-          ? [...new Set([...previous, petId])]
-          : previous.filter((id) => id !== petId)
-      )
-    })
+    request
+      .then(() => {
+        toast.success(
+          alreadyFavorite ? 'Removed from favorites.' : 'Added to favorites.'
+        )
+      })
+      .catch((error) => {
+        toast.error(getErrorMessage(error, 'Unable to update favorite.'))
+        setFavoriteIds((previous) =>
+          alreadyFavorite
+            ? [...new Set([...previous, petId])]
+            : previous.filter((id) => id !== petId)
+        )
+      })
   }
 
   const removeFavorite = (petId: string) => {
@@ -74,10 +86,15 @@ const FavoritesProvider = ({ children }: Props) => {
 
     setFavoriteIds((previous) => previous.filter((id) => id !== petId))
 
-    apiClient.delete(`/favorites/${petId}`).catch((error) => {
-      console.error('Unable to remove favorite', error)
-      setFavoriteIds((previous) => [...new Set([...previous, petId])])
-    })
+    apiClient
+      .delete(`/favorites/${petId}`)
+      .then(() => {
+        toast.success('Removed from favorites.')
+      })
+      .catch((error) => {
+        toast.error(getErrorMessage(error, 'Unable to remove favorite.'))
+        setFavoriteIds((previous) => [...new Set([...previous, petId])])
+      })
   }
 
   const isFavorite = (petId: string) => favoriteIds.includes(petId)

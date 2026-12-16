@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import axios from 'axios'
 
 import {
   UserRound,
   Save,
   Sparkles,
   ArrowRight,
-  CheckCircle,
 } from 'lucide-react'
 
 import { apiClient } from '../api/client'
 import { useAuth } from '../context/AuthContext'
+import { useToast } from '../context/ToastContext'
+import { getErrorMessage } from '../utils/getErrorMessage'
 
 interface ProfileForm {
   fullName: string
@@ -23,6 +23,7 @@ interface ProfileForm {
 
 const ProfilePage = () => {
   const { user, isAuthenticated, refreshUser } = useAuth()
+  const toast = useToast()
 
   const [profile, setProfile] = useState<ProfileForm>({
     fullName: '',
@@ -32,8 +33,6 @@ const ProfilePage = () => {
   })
 
   const [saving, setSaving] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const [error, setError] = useState('')
 
   useEffect(() => {
     if (user) {
@@ -50,13 +49,11 @@ const ProfilePage = () => {
     event.preventDefault()
 
     if (!isAuthenticated) {
-      setError('Please sign in to update your profile.')
+      toast.error('Please sign in to update your profile.')
       return
     }
 
     setSaving(true)
-    setSaved(false)
-    setError('')
 
     try {
       await apiClient.patch('/users/me', {
@@ -68,18 +65,9 @@ const ProfilePage = () => {
       })
 
       await refreshUser()
-      setSaved(true)
+      toast.success('Profile updated successfully.')
     } catch (err) {
-      if (axios.isAxiosError(err)) {
-        const message = err.response?.data?.message
-        setError(
-          Array.isArray(message)
-            ? message.join('. ')
-            : (message ?? 'Unable to update profile.')
-        )
-      } else {
-        setError('Unable to update profile. Please try again.')
-      }
+      toast.error(getErrorMessage(err, 'Unable to update profile.'))
     } finally {
       setSaving(false)
     }
@@ -154,13 +142,12 @@ const ProfilePage = () => {
                 id="fullName"
                 type="text"
                 value={profile.fullName}
-                onChange={(event) => {
+                onChange={(event) =>
                   setProfile((prev) => ({
                     ...prev,
                     fullName: event.target.value,
                   }))
-                  setSaved(false)
-                }}
+                }
                 className="w-full border border-border rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary text-navy"
                 required
               />
@@ -194,13 +181,12 @@ const ProfilePage = () => {
                 id="phone"
                 type="tel"
                 value={profile.phone}
-                onChange={(event) => {
+                onChange={(event) =>
                   setProfile((prev) => ({
                     ...prev,
                     phone: event.target.value,
                   }))
-                  setSaved(false)
-                }}
+                }
                 placeholder="Enter your phone number"
                 className="w-full border border-border rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary text-navy"
               />
@@ -218,13 +204,12 @@ const ProfilePage = () => {
                   id="shelterName"
                   type="text"
                   value={profile.shelterName}
-                  onChange={(event) => {
+                  onChange={(event) =>
                     setProfile((prev) => ({
                       ...prev,
                       shelterName: event.target.value,
                     }))
-                    setSaved(false)
-                  }}
+                  }
                   placeholder="Enter your shelter name"
                   className="w-full border border-border rounded-xl px-4 py-2.5 text-sm outline-none focus:border-primary text-navy"
                 />
@@ -232,27 +217,6 @@ const ProfilePage = () => {
             )}
 
           </div>
-
-          {error && (
-            <div
-              role="alert"
-              className="text-red-600 bg-red-50 rounded-xl p-3 mt-5 text-sm"
-            >
-              {error}
-            </div>
-          )}
-
-          {saved && (
-            <div
-              role="status"
-              className="flex items-center gap-2
-                text-green-700 bg-green-50
-                rounded-xl p-3 mt-5 text-sm"
-            >
-              <CheckCircle size={18} />
-              Profile updated successfully.
-            </div>
-          )}
 
           <button
             type="submit"

@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import axios from 'axios'
 import {
   UserRound,
   Mail,
@@ -14,6 +13,8 @@ import {
 import AuthLayout from '../layouts/AuthLayout'
 import AuthInput from '../components/auth/AuthInput'
 import { useAuth } from '../context/AuthContext'
+import { useToast } from '../context/ToastContext'
+import { getErrorMessage } from '../utils/getErrorMessage'
 import type {
   RegisterFormData,
   UserRole,
@@ -22,6 +23,7 @@ import type {
 const RegisterPage = () => {
   const navigate = useNavigate()
   const { register } = useAuth()
+  const toast = useToast()
 
   const [form, setForm] = useState<RegisterFormData>({
     fullName: '',
@@ -37,8 +39,6 @@ const RegisterPage = () => {
   >({})
 
   const [submitting, setSubmitting] = useState(false)
-  const [apiError, setApiError] = useState('')
-  const [message, setMessage] = useState('')
 
   const updateField = <K extends keyof RegisterFormData>(
     field: K,
@@ -52,9 +52,6 @@ const RegisterPage = () => {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-
-    setMessage('')
-    setApiError('')
 
     const newErrors: Record<string, string> = {}
 
@@ -104,27 +101,16 @@ const RegisterPage = () => {
           : {}),
       })
 
-      setMessage('Account created successfully. Redirecting...')
-      setTimeout(
-        () =>
-          navigate(
-            user.role === 'shelter' || user.role === 'admin'
-              ? '/shelter/dashboard'
-              : '/'
-          ),
-        800
+      toast.success('Account created successfully!')
+      navigate(
+        user.role === 'shelter' || user.role === 'admin'
+          ? '/shelter/dashboard'
+          : '/'
       )
     } catch (err) {
-      if (axios.isAxiosError(err)) {
-        const resMessage = err.response?.data?.message
-        setApiError(
-          Array.isArray(resMessage)
-            ? resMessage.join('. ')
-            : (resMessage ?? 'Registration failed. Please check your details.')
-        )
-      } else {
-        setApiError('Unable to create account. Please try again.')
-      }
+      toast.error(
+        getErrorMessage(err, 'Registration failed. Please check your details.')
+      )
     } finally {
       setSubmitting(false)
     }
@@ -270,18 +256,6 @@ const RegisterPage = () => {
           <UserPlus size={16} />
           {submitting ? 'Creating Account...' : 'Create Account'}
         </button>
-
-        {apiError && (
-          <p role="alert" className="bg-red-50 rounded-xl p-3 text-xs text-red-600">
-            {apiError}
-          </p>
-        )}
-
-        {message && (
-          <p role="status" className="bg-soft-blue rounded-xl p-3 text-xs text-primary-dark">
-            {message}
-          </p>
-        )}
 
       </form>
 

@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 
 import { apiClient } from '../api/client'
 import { useAuth } from './AuthContext'
+import { useToast } from './ToastContext'
+import { getErrorMessage } from '../utils/getErrorMessage'
 import { AdoptionContext } from './adoptionContext'
 
 import type {
@@ -57,6 +59,7 @@ interface Props {
 
 const AdoptionProvider = ({ children }: Props) => {
   const { isAuthenticated, user } = useAuth()
+  const toast = useToast()
   const [applications, setApplications] = useState<AdoptionApplication[]>([])
 
   const refreshApplications = useCallback(async () => {
@@ -74,9 +77,11 @@ const AdoptionProvider = ({ children }: Props) => {
       const { data } = await apiClient.get<BackendAdoption[]>(endpoint)
       setApplications(data.map(mapBackendAdoption))
     } catch (error) {
-      console.error('Unable to load adoption applications', error)
+      toast.error(
+        getErrorMessage(error, 'Unable to load adoption applications.')
+      )
     }
-  }, [isAuthenticated, user])
+  }, [isAuthenticated, user, toast])
 
   useEffect(() => {
     void refreshApplications()
@@ -123,9 +128,12 @@ const AdoptionProvider = ({ children }: Props) => {
             app.id === tempId ? mapBackendAdoption(saved) : app
           )
         )
+        toast.success('Adoption application submitted successfully!')
       })
       .catch((error) => {
-        console.error('Unable to submit adoption application', error)
+        toast.error(
+          getErrorMessage(error, 'Unable to submit adoption application.')
+        )
         setApplications((previous) =>
           previous.filter((app) => app.id !== tempId)
         )

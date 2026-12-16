@@ -19,6 +19,7 @@ import {
 
 // NEW: Get pets from shared PetContext
 import { usePets } from '../context/PetContext'
+import { useToast } from '../context/ToastContext'
 import { useAdoption } from '../hooks/useAdoption'
 import type { AdoptionFormData } from '../types/adoption'
 
@@ -46,6 +47,7 @@ const AdoptionApplicationPage = () => {
   const navigate = useNavigate()
 
   const { submitApplication, hasApplied } = useAdoption()
+  const toast = useToast()
 
   // NEW: Get all pets from shared context
   const { pets } = usePets()
@@ -58,7 +60,6 @@ const AdoptionApplicationPage = () => {
   const [form, setForm] =
     useState<AdoptionFormData>(initialForm)
 
-  const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
 
   const updateField = <K extends keyof AdoptionFormData,>(
@@ -69,8 +70,6 @@ const AdoptionApplicationPage = () => {
       ...previous,
       [field]: value,
     }))
-
-    setError('')
   }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -88,26 +87,26 @@ const AdoptionApplicationPage = () => {
       !form.experience ||
       !form.reason.trim()
     ) {
-      setError('Please complete all required fields.')
+      toast.error('Please complete all required fields.')
       return
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     if (!emailPattern.test(form.email.trim())) {
-      setError('Please enter a valid email address.')
+      toast.error('Please enter a valid email address.')
       return
     }
 
     const phone = form.phone.replace(/[\s-]/g, '')
 
     if (!/^(0\d{9}|\+94\d{9})$/.test(phone)) {
-      setError('Please enter a valid Sri Lankan phone number.')
+      toast.error('Please enter a valid Sri Lankan phone number.')
       return
     }
 
     if (!form.agreed) {
-      setError('Please accept the adoption responsibilities.')
+      toast.error('Please accept the adoption responsibilities.')
       return
     }
 
@@ -117,7 +116,7 @@ const AdoptionApplicationPage = () => {
     )
 
     if (!submitted) {
-      setError('You have already applied for this pet.')
+      toast.error('You have already applied for this pet.')
       return
     }
 
@@ -444,16 +443,6 @@ const AdoptionApplicationPage = () => {
             loving home for my adopted pet.
 
           </label>
-
-          {error && (
-            <div
-              role="alert"
-              className="bg-red-50 text-red-600
-                rounded-xl p-4 text-sm"
-            >
-              {error}
-            </div>
-          )}
 
           <button
             type="submit"
