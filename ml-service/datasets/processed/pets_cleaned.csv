@@ -1,0 +1,247 @@
+pet_id,name,species,breed,age_months,size,gender,energy_level,temperament,suitable_environment,owner_experience_required,grooming_needs,daily_exercise_minutes,good_with_children,good_with_other_pets,training_level,health_status,adoption_fee_lkr,adoption_suitability_group
+SP0001,Rocky,Dog,Mixed Breed,8,Large,Male,Medium,Playful,Apartment,Beginner,Low,33,True,False,Basic,Healthy,3000,Standard
+SP0003,Sunny,Dog,Dachshund,93,Medium,Female,High,Calm,Apartment,Some Experience,Low,88,True,False,Basic,Healthy,3000,Standard
+SP0004,Teddy,Dog,German Shepherd,13,Large,Female,Low,Calm,Apartment,Experienced,Medium,32,False,False,Not Trained,Healthy,2500,Higher
+SP0005,Cleo,Cat,Persian,138,Small,Female,Low,Affectionate,House,Beginner,Low,50,True,False,Intermediate,Healthy,0,Standard
+SP0006,Kiwi,Cat,Bengal,147,Medium,Female,Low,Curious,House,Beginner,Medium,51,False,True,Well Trained,Healthy,2500,Standard
+SP0008,Bella,Dog,Golden Retriever,176,Large,Female,Low,Independent,House with Yard,Some Experience,Medium,118,False,True,Basic,Healthy,2500,Higher
+SP0009,Charlie,Dog,Beagle,162,Medium,Female,High,Affectionate,House with Yard,Beginner,High,67,True,True,Basic,Healthy,0,Standard
+SP0010,Coco,Cat,Persian,147,Small,Female,Low,Curious,House,Experienced,High,58,True,True,Basic,Minor Medical Needs,2500,Standard
+SP0011,Bella,Cat,Bengal,81,Medium,Male,High,Curious,House,Beginner,Low,43,False,True,Basic,Healthy,0,Standard
+SP0012,Milo,Dog,Golden Retriever,163,Small,Female,Low,Friendly,Apartment,Experienced,High,29,True,False,Basic,Healthy,5000,Higher
+SP0014,Kiwi,Cat,Domestic Shorthair,139,Medium,Male,Low,Affectionate,Apartment,Beginner,High,25,True,False,Basic,Healthy,1000,Standard
+SP0017,Daisy,Dog,Golden Retriever,174,Small,Female,Medium,Friendly,House with Yard,Beginner,Medium,96,True,True,Basic,Minor Medical Needs,1500,Standard
+SP0019,Charlie,Cat,Mixed Breed,114,Medium,Male,High,Curious,House with Yard,Beginner,Low,45,False,True,Intermediate,Healthy,1500,Standard
+SP0020,Max,Cat,Domestic Shorthair,89,Small,Female,High,Curious,House,Some Experience,High,26,True,True,Basic,Healthy,3000,Standard
+SP0022,Bella,Cat,Domestic Longhair,176,Small,Female,High,Friendly,House,Some Experience,Low,36,True,True,Well Trained,Minor Medical Needs,5000,Standard
+SP0023,Cleo,Cat,Domestic Longhair,70,Small,Male,High,Friendly,House,Experienced,Medium,40,True,True,Not Trained,Healthy,3000,Standard
+SP0024,Lucy,Cat,Domestic Longhair,104,Medium,Female,Medium,Friendly,House,Beginner,Low,42,False,False,Not Trained,Healthy,0,Standard
+SP0026,Bobby,Dog,Beagle,172,Medium,Male,High,Calm,House with Yard,Experienced,High,112,False,False,Basic,Healthy,2000,Higher
+SP0028,Daisy,Cat,Domestic Longhair,132,Medium,Male,High,Playful,House with Yard,Beginner,Low,42,False,True,Not Trained,Healthy,1000,Standard
+SP0030,Ruby,Cat,Siamese,180,Medium,Female,Low,Independent,Apartment,Experienced,Medium,17,False,True,Well Trained,Minor Medical Needs,1000,Standard
+SP0032,Oreo,Dog,Labrador Retriever,37,Small,Male,Low,Protective,House with Yard,Beginner,Medium,47,True,False,Well Trained,Healthy,2000,Standard
+SP0033,Rosie,Dog,Labrador Retriever,149,Medium,Female,Medium,Friendly,House,Beginner,Medium,69,False,True,Intermediate,Healthy,3000,Standard
+SP0035,Max,Cat,Persian,118,Medium,Male,Medium,Affectionate,House,Some Experience,Medium,36,False,True,Not Trained,Healthy,5000,Standard
+SP0036,Lucy,Dog,Dachshund,9,Small,Female,Low,Friendly,House with Yard,Beginner,High,36,False,True,Basic,Healthy,2500,Higher
+SP0037,Bobby,Dog,Dachshund,43,Medium,Male,Low,Affectionate,Apartment,Experienced,High,93,False,False,Not Trained,Healthy,3000,Standard
+SP0039,Rocky,Cat,Domestic Shorthair,113,Small,Female,High,Independent,House with Yard,Beginner,Medium,44,False,False,Well Trained,Healthy,1000,Standard
+SP0041,Rocky,Cat,Siamese,23,Small,Male,High,Affectionate,House,Some Experience,Medium,25,False,False,Intermediate,Healthy,3000,Standard
+SP0043,Bella,Cat,Mixed Breed,125,Medium,Male,High,Independent,House with Yard,Some Experience,Low,16,True,False,Intermediate,Healthy,0,Higher
+SP0044,Simba,Dog,Beagle,143,Medium,Male,High,Playful,House with Yard,Experienced,High,82,True,True,Not Trained,Healthy,1500,Higher
+SP0047,Simba,Dog,Labrador Retriever,42,Small,Male,Medium,Protective,House with Yard,Some Experience,Medium,57,True,True,Intermediate,Healthy,5000,Higher
+SP0048,Sunny,Cat,Mixed Breed,110,Small,Female,High,Playful,House with Yard,Beginner,Low,27,True,True,Well Trained,Healthy,0,Standard
+SP0050,Rosie,Dog,Labrador Retriever,174,Medium,Female,High,Friendly,Apartment,Some Experience,Low,103,False,False,Intermediate,Healthy,2000,Standard
+SP0053,Charlie,Dog,Golden Retriever,163,Large,Male,Low,Independent,Apartment,Beginner,Low,21,False,True,Well Trained,Healthy,3000,Standard
+SP0055,Kiwi,Dog,Dachshund,74,Large,Female,Medium,Affectionate,House with Yard,Experienced,High,82,True,False,Well Trained,Healthy,1500,Higher
+SP0056,Cleo,Cat,Siamese,180,Small,Female,High,Affectionate,Apartment,Experienced,High,36,True,False,Basic,Healthy,2000,Standard
+SP0057,Oliver,Dog,German Shepherd,34,Large,Male,High,Calm,Apartment,Experienced,Low,76,True,False,Well Trained,Healthy,5000,Standard
+SP0063,Simba,Cat,Domestic Shorthair,157,Medium,Female,Low,Curious,Apartment,Some Experience,High,53,True,True,Basic,Healthy,0,Standard
+SP0065,Lily,Cat,Persian,59,Medium,Female,High,Calm,Apartment,Some Experience,Medium,10,False,True,Intermediate,Healthy,0,Standard
+SP0066,Charlie,Cat,Domestic Longhair,122,Small,Male,High,Independent,House,Experienced,High,24,True,False,Not Trained,Healthy,1500,Standard
+SP0069,Cleo,Dog,Mixed Breed,14,Medium,Male,Low,Playful,House with Yard,Beginner,Low,117,True,True,Intermediate,Healthy,5000,Standard
+SP0070,Lucy,Cat,Domestic Shorthair,35,Medium,Male,Low,Friendly,House with Yard,Experienced,Low,18,True,False,Well Trained,Healthy,2500,Higher
+SP0071,Bella,Dog,Labrador Retriever,18,Medium,Female,Medium,Calm,House with Yard,Some Experience,High,77,True,True,Well Trained,Healthy,2000,Higher
+SP0072,Sunny,Dog,Mixed Breed,127,Large,Female,Medium,Friendly,Apartment,Beginner,Medium,38,True,True,Well Trained,Healthy,2500,Standard
+SP0077,Coco,Cat,Persian,38,Medium,Female,Low,Playful,House with Yard,Some Experience,Medium,11,True,True,Intermediate,Healthy,5000,Higher
+SP0078,Daisy,Dog,Dachshund,15,Small,Male,Low,Affectionate,Apartment,Some Experience,Medium,54,False,False,Intermediate,Healthy,2000,Standard
+SP0079,Leo,Dog,German Shepherd,74,Large,Male,High,Affectionate,House,Some Experience,Medium,59,True,True,Intermediate,Healthy,1500,Standard
+SP0082,Oliver,Dog,Labrador Retriever,64,Medium,Male,High,Protective,House with Yard,Beginner,Medium,59,False,True,Intermediate,Healthy,1500,Standard
+SP0083,Misty,Cat,Bengal,62,Small,Female,Low,Calm,Apartment,Beginner,High,19,True,True,Intermediate,Healthy,5000,Standard
+SP0086,Tommy,Dog,Beagle,89,Large,Female,Low,Affectionate,House with Yard,Beginner,High,51,False,False,Well Trained,Healthy,5000,Standard
+SP0092,Buddy,Cat,Persian,71,Medium,Male,High,Playful,House,Beginner,Low,24,False,False,Well Trained,Healthy,0,Standard
+SP0094,Rocky,Dog,Poodle,67,Small,Female,Low,Affectionate,House with Yard,Some Experience,Low,74,True,False,Not Trained,Healthy,0,Higher
+SP0096,Lily,Dog,Golden Retriever,101,Medium,Male,Low,Independent,House,Experienced,Low,52,True,False,Intermediate,Healthy,1000,Standard
+SP0097,Luna,Dog,Golden Retriever,92,Large,Female,Medium,Independent,Apartment,Experienced,High,107,False,False,Not Trained,Healthy,1500,Standard
+SP0098,Mango,Cat,Domestic Shorthair,13,Small,Female,Low,Calm,House,Some Experience,Low,44,False,False,Intermediate,Healthy,0,Higher
+SP0100,Simba,Cat,Persian,141,Medium,Female,Medium,Friendly,Apartment,Beginner,High,28,False,False,Not Trained,Healthy,3000,Standard
+SP0102,Misty,Cat,Domestic Longhair,167,Medium,Female,Medium,Affectionate,House with Yard,Beginner,Medium,19,False,False,Well Trained,Healthy,1500,Standard
+SP0104,Leo,Cat,Persian,20,Medium,Male,Low,Curious,House,Experienced,High,53,False,False,Basic,Healthy,5000,Standard
+SP0107,Lucy,Dog,German Shepherd,33,Large,Female,Low,Calm,Apartment,Beginner,High,110,True,False,Basic,Healthy,3000,Standard
+SP0109,Lily,Cat,Siamese,148,Medium,Female,High,Curious,Apartment,Some Experience,Medium,50,False,False,Well Trained,Healthy,0,Standard
+SP0110,Mango,Dog,Beagle,42,Medium,Female,Medium,Protective,House,Beginner,High,97,True,False,Basic,Healthy,5000,Standard
+SP0112,Nala,Cat,Bengal,85,Medium,Female,Low,Playful,House,Experienced,Medium,39,False,False,Basic,Healthy,1000,Higher
+SP0115,Ruby,Cat,Bengal,52,Medium,Male,High,Friendly,Apartment,Beginner,High,55,False,False,Intermediate,Healthy,2500,Standard
+SP0117,Lily,Dog,German Shepherd,154,Medium,Male,Medium,Independent,House with Yard,Some Experience,Low,112,True,False,Not Trained,Healthy,1000,Higher
+SP0118,Kiwi,Dog,Beagle,114,Medium,Female,Medium,Playful,House,Some Experience,High,72,False,True,Well Trained,Healthy,1500,Standard
+SP0119,Leo,Cat,Domestic Longhair,119,Medium,Female,High,Calm,House with Yard,Some Experience,Low,56,False,False,Intermediate,Healthy,3000,Higher
+SP0120,Nala,Cat,Persian,178,Medium,Male,Medium,Affectionate,House,Some Experience,Low,60,False,False,Intermediate,Minor Medical Needs,0,Standard
+SP0122,Tommy,Cat,Siamese,165,Small,Female,Low,Friendly,House,Beginner,Low,40,True,True,Basic,Healthy,5000,Standard
+SP0125,Mango,Dog,Golden Retriever,86,Small,Female,High,Protective,House with Yard,Beginner,Medium,43,True,False,Well Trained,Healthy,2500,Standard
+SP0127,Tommy,Dog,Golden Retriever,68,Large,Female,Medium,Independent,Apartment,Beginner,Low,35,False,False,Not Trained,Healthy,3000,Standard
+SP0132,Pepper,Cat,Bengal,169,Medium,Female,Low,Playful,House with Yard,Beginner,Low,18,True,True,Well Trained,Healthy,5000,Higher
+SP0133,Tommy,Cat,Domestic Shorthair,65,Medium,Male,Medium,Playful,House,Beginner,High,56,True,True,Basic,Healthy,0,Standard
+SP0134,Daisy,Dog,Dachshund,154,Small,Male,Medium,Affectionate,House with Yard,Some Experience,Medium,26,True,True,Basic,Healthy,2500,Higher
+SP0137,Oliver,Cat,Domestic Shorthair,78,Small,Female,Medium,Friendly,House with Yard,Beginner,Low,36,True,False,Intermediate,Healthy,0,Standard
+SP0138,Molly,Cat,Persian,15,Medium,Male,Medium,Curious,House with Yard,Some Experience,Medium,14,True,True,Basic,Healthy,1000,Higher
+SP0139,Teddy,Dog,Beagle,124,Small,Female,High,Affectionate,House with Yard,Beginner,Medium,50,False,False,Intermediate,Healthy,2500,Standard
+SP0141,Pepper,Cat,Persian,86,Small,Male,Medium,Independent,Apartment,Some Experience,Medium,51,False,False,Basic,Healthy,3000,Standard
+SP0145,Luna,Dog,Poodle,169,Large,Female,Low,Friendly,House,Beginner,High,90,False,True,Intermediate,Healthy,2500,Standard
+SP0146,Misty,Dog,Golden Retriever,137,Small,Male,Low,Playful,House with Yard,Experienced,Low,80,False,True,Basic,Minor Medical Needs,5000,Standard
+SP0148,Molly,Cat,Domestic Shorthair,178,Small,Female,High,Curious,House,Beginner,Medium,37,True,True,Well Trained,Under Treatment,2000,Standard
+SP0149,Milo,Cat,Siamese,93,Medium,Male,Medium,Playful,House with Yard,Some Experience,Low,34,True,False,Well Trained,Healthy,1500,Higher
+SP0151,Pepper,Dog,Mixed Breed,92,Large,Male,Low,Affectionate,House with Yard,Some Experience,Medium,69,True,False,Basic,Healthy,3000,Higher
+SP0154,Cleo,Cat,Siamese,124,Medium,Female,Low,Affectionate,House,Beginner,Medium,54,False,True,Not Trained,Healthy,2500,Standard
+SP0155,Cleo,Cat,Siamese,153,Small,Female,High,Independent,Apartment,Experienced,Medium,39,True,False,Basic,Healthy,3000,Standard
+SP0160,Oliver,Dog,German Shepherd,175,Small,Male,High,Playful,House with Yard,Beginner,Medium,40,False,False,Well Trained,Healthy,2000,Standard
+SP0161,Cleo,Dog,Dachshund,159,Small,Male,Medium,Affectionate,House,Beginner,Medium,110,True,True,Intermediate,Healthy,1500,Standard
+SP0162,Teddy,Cat,Persian,119,Small,Female,Medium,Curious,House,Some Experience,High,50,False,False,Basic,Healthy,5000,Standard
+SP0164,Bella,Cat,Siamese,126,Small,Male,High,Playful,House,Beginner,High,21,False,False,Basic,Healthy,5000,Standard
+SP0167,Misty,Dog,Golden Retriever,169,Small,Female,Medium,Friendly,House,Beginner,Low,31,False,True,Well Trained,Healthy,1000,Standard
+SP0168,Lucy,Cat,Bengal,54,Small,Male,Low,Independent,House,Some Experience,High,48,True,False,Basic,Healthy,5000,Standard
+SP0170,Mango,Dog,Golden Retriever,164,Small,Male,Medium,Affectionate,House with Yard,Beginner,Medium,67,False,False,Well Trained,Healthy,3000,Standard
+SP0173,Bella,Dog,German Shepherd,97,Large,Female,High,Playful,Apartment,Beginner,High,59,True,False,Not Trained,Healthy,1000,Standard
+SP0174,Luna,Cat,Mixed Breed,134,Medium,Male,Low,Friendly,House with Yard,Beginner,Medium,17,False,True,Not Trained,Healthy,1500,Higher
+SP0177,Cleo,Dog,German Shepherd,170,Medium,Female,Low,Affectionate,House with Yard,Some Experience,High,115,False,False,Well Trained,Healthy,0,Higher
+SP0178,Snowy,Cat,Domestic Shorthair,129,Small,Male,High,Friendly,House,Experienced,Medium,18,False,False,Not Trained,Healthy,0,Standard
+SP0183,Rosie,Cat,Persian,96,Small,Female,Medium,Friendly,House with Yard,Some Experience,Low,17,True,True,Basic,Healthy,1000,Higher
+SP0184,Charlie,Dog,Mixed Breed,143,Large,Male,High,Independent,House,Beginner,Medium,51,False,False,Basic,Healthy,1000,Standard
+SP0185,Cleo,Dog,Beagle,104,Small,Male,Medium,Calm,House,Beginner,Medium,90,False,True,Well Trained,Healthy,1500,Standard
+SP0187,Pepper,Cat,Domestic Shorthair,109,Medium,Male,Low,Playful,House with Yard,Beginner,High,12,True,False,Basic,Healthy,3000,Higher
+SP0189,Mango,Dog,Labrador Retriever,41,Small,Male,Low,Protective,House,Beginner,Medium,35,False,True,Basic,Healthy,5000,Standard
+SP0193,Sunny,Dog,Mixed Breed,99,Large,Male,Medium,Playful,House,Beginner,Medium,43,False,False,Intermediate,Healthy,2000,Standard
+SP0196,Bobby,Cat,Persian,70,Small,Male,Low,Independent,House,Beginner,High,21,True,True,Intermediate,Healthy,2500,Standard
+SP0197,Rosie,Cat,Domestic Shorthair,146,Small,Female,Medium,Independent,House,Beginner,Low,12,True,True,Basic,Healthy,5000,Standard
+SP0198,Teddy,Cat,Mixed Breed,89,Small,Female,Medium,Friendly,Apartment,Beginner,High,55,True,True,Not Trained,Under Treatment,1500,Standard
+SP0200,Luna,Dog,German Shepherd,148,Medium,Female,High,Friendly,Apartment,Some Experience,Medium,98,True,True,Intermediate,Healthy,1000,Standard
+SP0201,Pepper,Dog,Labrador Retriever,173,Large,Male,High,Calm,House,Beginner,Medium,46,True,True,Well Trained,Healthy,2000,Standard
+SP0204,Nala,Dog,Mixed Breed,86,Small,Female,Low,Protective,House with Yard,Some Experience,Medium,113,False,False,Basic,Healthy,0,Higher
+SP0207,Bruno,Cat,Siamese,70,Small,Female,Low,Curious,House with Yard,Beginner,High,52,False,False,Well Trained,Healthy,2500,Standard
+SP0208,Coco,Cat,Domestic Longhair,123,Medium,Male,Low,Affectionate,House with Yard,Beginner,Medium,46,True,True,Basic,Minor Medical Needs,0,Standard
+SP0210,Mango,Dog,Mixed Breed,161,Large,Female,High,Protective,Apartment,Beginner,High,38,True,True,Well Trained,Healthy,1500,Standard
+SP0213,Bobby,Dog,Mixed Breed,50,Medium,Female,Low,Protective,House with Yard,Some Experience,High,86,False,True,Basic,Healthy,5000,Higher
+SP0214,Buddy,Dog,Poodle,46,Small,Male,Low,Friendly,Apartment,Beginner,Medium,26,False,True,Not Trained,Healthy,1000,Standard
+SP0216,Sunny,Cat,Domestic Shorthair,167,Small,Male,High,Playful,House,Some Experience,Medium,42,True,True,Intermediate,Healthy,2500,Standard
+SP0218,Rocky,Dog,Labrador Retriever,125,Small,Female,Medium,Calm,House with Yard,Beginner,Low,55,False,False,Intermediate,Healthy,3000,Standard
+SP0219,Oliver,Cat,Siamese,8,Medium,Female,Medium,Calm,House,Beginner,Medium,57,True,True,Intermediate,Healthy,5000,Standard
+SP0220,Rocky,Cat,Mixed Breed,170,Small,Female,Medium,Friendly,House,Beginner,High,26,True,False,Well Trained,Healthy,5000,Standard
+SP0222,Rosie,Cat,Persian,37,Small,Male,Medium,Affectionate,House with Yard,Experienced,High,39,True,False,Intermediate,Healthy,3000,Higher
+SP0223,Nala,Dog,Poodle,3,Medium,Female,Medium,Playful,Apartment,Some Experience,Low,40,False,True,Well Trained,Healthy,0,Standard
+SP0224,Rocky,Dog,German Shepherd,138,Small,Female,High,Calm,Apartment,Experienced,High,116,True,True,Intermediate,Healthy,1000,Standard
+SP0225,Lily,Dog,German Shepherd,100,Large,Female,High,Calm,Apartment,Beginner,Medium,25,False,False,Well Trained,Healthy,1500,Standard
+SP0226,Bobby,Cat,Mixed Breed,44,Medium,Male,Low,Playful,Apartment,Some Experience,High,18,True,True,Well Trained,Healthy,3000,Higher
+SP0228,Cleo,Dog,Labrador Retriever,79,Medium,Female,High,Friendly,House with Yard,Some Experience,Low,99,True,False,Basic,Healthy,2500,Higher
+SP0229,Bella,Cat,Domestic Shorthair,69,Small,Male,Medium,Curious,House,Beginner,High,12,False,True,Not Trained,Healthy,5000,Standard
+SP0235,Kiwi,Cat,Mixed Breed,131,Medium,Female,Medium,Playful,Apartment,Some Experience,Medium,30,True,False,Well Trained,Healthy,5000,Standard
+SP0236,Bella,Cat,Domestic Shorthair,22,Medium,Female,Medium,Independent,House,Beginner,Low,41,False,False,Well Trained,Healthy,0,Standard
+SP0237,Bruno,Dog,German Shepherd,25,Large,Female,High,Independent,House,Experienced,Medium,91,True,False,Intermediate,Healthy,2500,Standard
+SP0239,Bruno,Cat,Domestic Longhair,128,Small,Female,High,Curious,House with Yard,Beginner,Low,26,True,True,Not Trained,Healthy,5000,Standard
+SP0241,Molly,Cat,Persian,34,Small,Female,Medium,Curious,House with Yard,Some Experience,High,30,False,False,Basic,Healthy,1000,Higher
+SP0243,Bella,Dog,Poodle,92,Large,Male,Medium,Affectionate,House with Yard,Experienced,Medium,110,False,False,Not Trained,Healthy,3000,Higher
+SP0244,Simba,Dog,Labrador Retriever,53,Medium,Male,Low,Calm,House with Yard,Beginner,High,27,False,True,Well Trained,Healthy,1000,Higher
+SP0246,Lucy,Cat,Domestic Longhair,51,Medium,Male,Medium,Playful,House with Yard,Beginner,Low,21,True,False,Intermediate,Healthy,0,Standard
+SP0248,Leo,Dog,German Shepherd,131,Small,Female,Medium,Affectionate,House with Yard,Beginner,High,64,True,True,Not Trained,Healthy,0,Standard
+SP0255,Luna,Cat,Persian,159,Medium,Male,Low,Friendly,Apartment,Some Experience,High,46,True,False,Basic,Healthy,3000,Standard
+SP0258,Ruby,Dog,Labrador Retriever,46,Large,Male,High,Friendly,House,Experienced,High,37,True,False,Well Trained,Healthy,5000,Standard
+SP0259,Buddy,Cat,Bengal,11,Medium,Male,High,Independent,House,Some Experience,Low,19,False,False,Well Trained,Healthy,1500,Standard
+SP0260,Rosie,Dog,Beagle,171,Small,Male,High,Independent,Apartment,Some Experience,Low,37,False,True,Basic,Healthy,5000,Standard
+SP0263,Sunny,Dog,Golden Retriever,130,Small,Male,Medium,Playful,Apartment,Beginner,Low,102,False,True,Basic,Healthy,2000,Standard
+SP0265,Rosie,Cat,Siamese,16,Small,Male,Medium,Playful,House with Yard,Experienced,Low,48,True,False,Basic,Healthy,5000,Higher
+SP0268,Snowy,Dog,German Shepherd,180,Large,Male,Medium,Playful,House,Some Experience,Medium,68,False,True,Intermediate,Healthy,2500,Standard
+SP0274,Kiwi,Dog,Beagle,42,Small,Female,Medium,Protective,House,Some Experience,High,71,True,True,Intermediate,Minor Medical Needs,5000,Standard
+SP0278,Charlie,Cat,Domestic Shorthair,129,Small,Male,Low,Curious,Apartment,Experienced,Low,23,True,True,Well Trained,Healthy,2500,Higher
+SP0279,Snowy,Dog,Mixed Breed,140,Small,Male,Medium,Calm,House with Yard,Beginner,Low,93,False,False,Not Trained,Healthy,2500,Standard
+SP0284,Mango,Dog,Golden Retriever,117,Large,Male,Medium,Calm,House,Beginner,Low,91,False,False,Basic,Healthy,5000,Standard
+SP0287,Luna,Cat,Siamese,7,Small,Male,High,Playful,House with Yard,Beginner,Low,57,True,True,Not Trained,Healthy,5000,Standard
+SP0289,Simba,Dog,Golden Retriever,171,Medium,Female,Medium,Protective,House,Experienced,Low,89,False,False,Intermediate,Healthy,1500,Standard
+SP0291,Ruby,Dog,Mixed Breed,178,Medium,Female,Medium,Calm,Apartment,Some Experience,High,57,True,True,Well Trained,Healthy,1000,Standard
+SP0292,Mango,Cat,Domestic Shorthair,167,Medium,Male,Medium,Playful,House,Beginner,Medium,50,True,False,Basic,Healthy,1500,Standard
+SP0293,Kiwi,Dog,Labrador Retriever,165,Medium,Male,High,Protective,House,Some Experience,Low,82,True,False,Not Trained,Healthy,1500,Standard
+SP0295,Bruno,Dog,Labrador Retriever,86,Small,Male,Low,Friendly,House,Some Experience,Low,29,False,True,Basic,Healthy,2000,Higher
+SP0299,Simba,Cat,Bengal,83,Medium,Female,Medium,Curious,Apartment,Beginner,Medium,34,False,True,Well Trained,Healthy,1000,Standard
+SP0300,Bruno,Cat,Persian,141,Medium,Female,Medium,Curious,House,Beginner,High,48,True,True,Well Trained,Healthy,0,Standard
+SP0302,Buddy,Dog,Mixed Breed,13,Small,Female,Low,Friendly,Apartment,Beginner,High,44,True,True,Not Trained,Healthy,1500,Standard
+SP0303,Cleo,Cat,Mixed Breed,157,Small,Male,Low,Playful,House with Yard,Some Experience,Medium,15,False,True,Intermediate,Healthy,2500,Higher
+SP0304,Rocky,Dog,Mixed Breed,20,Medium,Male,Low,Playful,House with Yard,Beginner,Low,112,True,False,Well Trained,Healthy,3000,Standard
+SP0305,Lily,Dog,German Shepherd,165,Large,Female,Medium,Independent,House,Some Experience,Low,74,True,True,Intermediate,Healthy,1500,Standard
+SP0307,Bella,Dog,Dachshund,74,Large,Female,Low,Affectionate,Apartment,Experienced,Low,58,True,False,Basic,Healthy,0,Standard
+SP0308,Nala,Dog,Mixed Breed,119,Medium,Male,Low,Playful,House,Beginner,Medium,94,True,True,Not Trained,Healthy,3000,Standard
+SP0310,Misty,Dog,German Shepherd,60,Large,Female,High,Affectionate,Apartment,Some Experience,Medium,100,False,True,Basic,Healthy,1000,Standard
+SP0311,Molly,Dog,Labrador Retriever,174,Large,Female,Medium,Protective,House with Yard,Some Experience,Medium,31,True,False,Not Trained,Healthy,2500,Higher
+SP0315,Sunny,Dog,Golden Retriever,80,Medium,Male,Medium,Friendly,House,Beginner,High,88,True,True,Not Trained,Healthy,2000,Standard
+SP0316,Lily,Dog,Beagle,67,Small,Female,Low,Calm,Apartment,Some Experience,Medium,99,False,True,Not Trained,Healthy,0,Standard
+SP0320,Misty,Cat,Domestic Longhair,54,Small,Female,High,Independent,House with Yard,Experienced,Medium,18,False,True,Not Trained,Healthy,2500,Higher
+SP0321,Daisy,Dog,Labrador Retriever,49,Medium,Male,Low,Independent,Apartment,Some Experience,Medium,72,False,False,Basic,Healthy,0,Standard
+SP0323,Luna,Cat,Domestic Longhair,43,Small,Female,Low,Friendly,House,Some Experience,Low,10,False,False,Well Trained,Healthy,3000,Higher
+SP0329,Rosie,Cat,Siamese,53,Small,Female,High,Calm,Apartment,Some Experience,Low,41,True,False,Well Trained,Healthy,0,Standard
+SP0330,Max,Dog,German Shepherd,64,Large,Male,Medium,Affectionate,House with Yard,Some Experience,Low,46,True,True,Intermediate,Healthy,1500,Higher
+SP0331,Luna,Dog,Dachshund,14,Small,Female,Medium,Playful,Apartment,Some Experience,High,98,True,False,Intermediate,Minor Medical Needs,1500,Standard
+SP0334,Cleo,Dog,Golden Retriever,32,Small,Male,Medium,Independent,Apartment,Some Experience,Low,46,False,False,Not Trained,Healthy,3000,Standard
+SP0335,Pepper,Cat,Bengal,178,Medium,Male,Medium,Friendly,House,Beginner,Low,45,False,True,Basic,Healthy,1000,Standard
+SP0337,Bruno,Dog,German Shepherd,55,Large,Female,High,Calm,House,Beginner,Medium,39,False,True,Basic,Healthy,2500,Standard
+SP0338,Leo,Dog,German Shepherd,80,Large,Female,Medium,Independent,Apartment,Beginner,Medium,31,False,True,Basic,Healthy,0,Standard
+SP0340,Sunny,Dog,Dachshund,134,Large,Male,Low,Playful,House with Yard,Beginner,Medium,69,True,True,Intermediate,Healthy,2000,Standard
+SP0341,Lucy,Dog,Mixed Breed,28,Large,Female,High,Independent,House,Beginner,Medium,117,False,True,Well Trained,Healthy,3000,Standard
+SP0342,Lucy,Dog,German Shepherd,71,Small,Female,Low,Calm,Apartment,Beginner,High,99,True,True,Basic,Healthy,1000,Standard
+SP0343,Oreo,Dog,Poodle,81,Large,Male,Medium,Affectionate,House,Beginner,Low,23,False,True,Well Trained,Healthy,2500,Standard
+SP0345,Rosie,Cat,Domestic Shorthair,159,Medium,Female,Medium,Affectionate,Apartment,Some Experience,Medium,52,False,False,Well Trained,Healthy,2000,Standard
+SP0346,Kiwi,Cat,Siamese,74,Medium,Female,High,Independent,Apartment,Some Experience,High,35,True,False,Well Trained,Healthy,1000,Standard
+SP0347,Rocky,Cat,Domestic Longhair,142,Small,Male,Medium,Affectionate,Apartment,Beginner,High,54,False,False,Well Trained,Healthy,0,Standard
+SP0349,Cleo,Dog,Golden Retriever,39,Large,Female,Low,Protective,House with Yard,Beginner,Low,98,False,True,Well Trained,Healthy,3000,Standard
+SP0351,Lily,Dog,German Shepherd,62,Medium,Female,High,Affectionate,House,Some Experience,Medium,111,False,False,Basic,Healthy,1000,Standard
+SP0355,Kiwi,Dog,Dachshund,135,Large,Male,Low,Playful,House,Some Experience,High,104,True,False,Well Trained,Minor Medical Needs,2000,Standard
+SP0358,Snowy,Cat,Siamese,68,Small,Female,Medium,Playful,House with Yard,Experienced,High,31,True,True,Basic,Healthy,3000,Higher
+SP0362,Max,Dog,Mixed Breed,136,Small,Male,High,Protective,House,Beginner,Low,56,False,True,Not Trained,Healthy,3000,Standard
+SP0363,Simba,Dog,Golden Retriever,24,Large,Male,Low,Protective,House with Yard,Some Experience,High,102,True,True,Well Trained,Healthy,1500,Higher
+SP0369,Bruno,Cat,Siamese,37,Small,Male,Low,Friendly,House with Yard,Experienced,Low,25,False,False,Not Trained,Healthy,1500,Higher
+SP0370,Max,Dog,Golden Retriever,88,Large,Male,Low,Protective,Apartment,Beginner,High,103,False,True,Well Trained,Minor Medical Needs,3000,Standard
+SP0371,Coco,Dog,Dachshund,122,Large,Male,Low,Playful,House with Yard,Some Experience,Medium,21,True,True,Not Trained,Healthy,0,Higher
+SP0373,Cleo,Dog,Dachshund,32,Medium,Female,Low,Protective,Apartment,Some Experience,Low,90,True,False,Basic,Healthy,0,Standard
+SP0375,Daisy,Cat,Domestic Shorthair,158,Small,Male,High,Playful,House with Yard,Some Experience,Medium,15,False,False,Intermediate,Healthy,5000,Higher
+SP0376,Max,Cat,Domestic Shorthair,120,Small,Female,Medium,Friendly,Apartment,Beginner,Low,19,False,False,Intermediate,Healthy,1000,Standard
+SP0378,Misty,Cat,Siamese,175,Medium,Male,Low,Friendly,House,Beginner,Medium,25,False,True,Well Trained,Healthy,1000,Standard
+SP0379,Max,Cat,Mixed Breed,158,Medium,Male,Low,Affectionate,House,Beginner,Medium,56,True,False,Intermediate,Healthy,1000,Standard
+SP0380,Mango,Dog,Mixed Breed,121,Medium,Female,Medium,Playful,House,Beginner,High,57,True,True,Basic,Healthy,2500,Standard
+SP0382,Snowy,Dog,Labrador Retriever,122,Large,Female,High,Friendly,House,Some Experience,Medium,81,True,False,Basic,Healthy,1000,Standard
+SP0386,Buddy,Cat,Mixed Breed,140,Small,Female,High,Affectionate,House with Yard,Experienced,Medium,47,True,True,Intermediate,Minor Medical Needs,0,Standard
+SP0387,Bobby,Dog,Dachshund,97,Medium,Male,Medium,Protective,House with Yard,Some Experience,Medium,35,False,False,Basic,Healthy,2000,Higher
+SP0388,Buddy,Dog,Golden Retriever,22,Medium,Male,Low,Calm,Apartment,Beginner,Medium,55,True,True,Intermediate,Healthy,2000,Standard
+SP0389,Buddy,Cat,Mixed Breed,123,Medium,Female,Medium,Affectionate,House with Yard,Some Experience,Low,28,True,True,Well Trained,Healthy,2500,Higher
+SP0392,Kiwi,Dog,German Shepherd,83,Large,Female,Low,Protective,House,Beginner,Medium,46,True,False,Not Trained,Healthy,0,Standard
+SP0394,Max,Dog,Mixed Breed,124,Small,Male,Low,Independent,House with Yard,Beginner,Medium,23,False,True,Basic,Healthy,5000,Higher
+SP0403,Milo,Cat,Domestic Shorthair,41,Small,Female,Low,Independent,House with Yard,Some Experience,Medium,43,True,False,Intermediate,Healthy,1500,Higher
+SP0405,Lily,Cat,Bengal,22,Medium,Male,High,Friendly,Apartment,Beginner,Low,40,False,True,Well Trained,Healthy,0,Standard
+SP0407,Charlie,Cat,Domestic Longhair,131,Small,Female,Low,Independent,Apartment,Some Experience,Low,55,True,False,Intermediate,Under Treatment,3000,Standard
+SP0408,Charlie,Cat,Bengal,114,Small,Male,Low,Calm,House,Beginner,Low,42,True,False,Well Trained,Healthy,5000,Standard
+SP0410,Nala,Dog,Poodle,123,Large,Male,Medium,Playful,Apartment,Experienced,Medium,82,True,False,Basic,Healthy,0,Standard
+SP0414,Lily,Dog,Dachshund,10,Medium,Female,Low,Protective,House,Beginner,Low,68,False,False,Basic,Healthy,2000,Standard
+SP0417,Kiwi,Dog,Beagle,171,Small,Male,Low,Playful,House with Yard,Beginner,Low,30,True,False,Well Trained,Healthy,3000,Higher
+SP0420,Oliver,Dog,Dachshund,150,Small,Female,High,Calm,House,Beginner,Low,87,False,False,Intermediate,Healthy,2000,Standard
+SP0422,Tommy,Dog,Labrador Retriever,135,Small,Male,Medium,Protective,Apartment,Beginner,Medium,115,False,False,Well Trained,Healthy,1500,Standard
+SP0424,Max,Dog,Dachshund,53,Small,Male,Medium,Playful,Apartment,Beginner,High,55,True,True,Intermediate,Healthy,2500,Standard
+SP0426,Daisy,Cat,Persian,155,Small,Female,Medium,Calm,House with Yard,Some Experience,Low,57,True,False,Well Trained,Healthy,1500,Higher
+SP0427,Bobby,Dog,Beagle,127,Large,Female,Medium,Independent,Apartment,Beginner,Medium,74,False,True,Not Trained,Healthy,3000,Standard
+SP0428,Rocky,Dog,Dachshund,171,Small,Female,High,Independent,Apartment,Beginner,High,69,False,False,Well Trained,Healthy,0,Standard
+SP0434,Oreo,Cat,Domestic Longhair,50,Medium,Male,Medium,Curious,House,Beginner,Medium,37,True,True,Intermediate,Healthy,1500,Standard
+SP0435,Bobby,Cat,Siamese,160,Medium,Male,Low,Calm,House with Yard,Some Experience,Medium,39,True,True,Well Trained,Healthy,3000,Higher
+SP0439,Oreo,Cat,Domestic Shorthair,144,Medium,Female,Low,Playful,Apartment,Beginner,Medium,21,True,False,Not Trained,Healthy,2000,Standard
+SP0441,Lily,Dog,Labrador Retriever,136,Large,Female,Low,Protective,Apartment,Beginner,Low,83,True,False,Intermediate,Healthy,2500,Standard
+SP0442,Bella,Dog,Beagle,84,Small,Male,Low,Friendly,House,Experienced,High,104,False,False,Well Trained,Healthy,1500,Standard
+SP0443,Rocky,Cat,Siamese,56,Small,Male,High,Calm,House,Some Experience,Low,57,True,False,Not Trained,Healthy,5000,Standard
+SP0444,Pepper,Cat,Persian,43,Medium,Male,Medium,Calm,House with Yard,Some Experience,Medium,51,True,True,Intermediate,Healthy,3000,Higher
+SP0445,Sunny,Dog,German Shepherd,96,Large,Female,Low,Protective,House,Experienced,Low,80,False,False,Well Trained,Healthy,0,Standard
+SP0446,Oreo,Dog,Labrador Retriever,133,Medium,Female,Medium,Independent,Apartment,Some Experience,High,111,True,False,Intermediate,Healthy,1000,Standard
+SP0447,Oreo,Cat,Domestic Shorthair,177,Medium,Female,Low,Independent,House,Beginner,High,13,True,True,Intermediate,Healthy,1500,Standard
+SP0451,Oreo,Dog,Labrador Retriever,55,Medium,Male,High,Playful,House with Yard,Beginner,Medium,100,True,True,Basic,Healthy,1000,Standard
+SP0455,Cleo,Cat,Domestic Longhair,152,Medium,Male,High,Curious,House with Yard,Some Experience,High,28,False,False,Intermediate,Healthy,3000,Higher
+SP0456,Kiwi,Dog,Labrador Retriever,172,Medium,Male,Low,Playful,Apartment,Beginner,Medium,82,True,False,Intermediate,Healthy,1500,Standard
+SP0459,Milo,Dog,Labrador Retriever,54,Medium,Male,Low,Independent,House,Some Experience,Low,117,False,True,Well Trained,Healthy,2000,Standard
+SP0460,Snowy,Dog,Mixed Breed,64,Medium,Female,Medium,Calm,House with Yard,Beginner,Medium,54,False,False,Basic,Healthy,1000,Standard
+SP0463,Ruby,Cat,Persian,105,Medium,Male,High,Playful,House with Yard,Some Experience,High,49,False,False,Not Trained,Healthy,2500,Higher
+SP0466,Daisy,Cat,Persian,91,Medium,Female,Medium,Curious,House with Yard,Some Experience,Low,18,False,True,Not Trained,Healthy,1000,Higher
+SP0473,Tommy,Dog,Mixed Breed,51,Large,Male,High,Affectionate,Apartment,Experienced,High,86,True,False,Not Trained,Healthy,1500,Standard
+SP0474,Oreo,Cat,Domestic Shorthair,64,Medium,Female,Low,Independent,House with Yard,Beginner,Low,47,True,False,Well Trained,Healthy,1500,Standard
+SP0475,Max,Dog,Mixed Breed,31,Small,Female,High,Playful,House,Beginner,Medium,52,True,True,Basic,Healthy,0,Standard
+SP0476,Snowy,Dog,Mixed Breed,78,Medium,Male,Low,Calm,Apartment,Beginner,Low,61,False,False,Well Trained,Healthy,2500,Standard
+SP0478,Kiwi,Cat,Siamese,79,Medium,Female,Medium,Friendly,House with Yard,Some Experience,High,60,True,False,Not Trained,Healthy,0,Higher
+SP0480,Molly,Dog,Golden Retriever,78,Small,Female,Medium,Independent,Apartment,Experienced,Low,112,False,False,Well Trained,Minor Medical Needs,1500,Standard
+SP0481,Bella,Cat,Domestic Shorthair,171,Medium,Male,Medium,Playful,House,Experienced,High,31,True,True,Well Trained,Healthy,2500,Standard
+SP0485,Bobby,Cat,Mixed Breed,18,Small,Female,Medium,Independent,Apartment,Experienced,High,56,False,True,Well Trained,Under Treatment,0,Standard
+SP0488,Molly,Dog,Dachshund,9,Medium,Male,Medium,Friendly,House with Yard,Some Experience,Low,62,False,True,Intermediate,Healthy,2500,Higher
+SP0489,Bobby,Cat,Domestic Shorthair,20,Medium,Male,Low,Curious,House,Some Experience,Medium,15,True,True,Not Trained,Minor Medical Needs,5000,Standard
+SP0492,Leo,Cat,Bengal,165,Medium,Female,Medium,Affectionate,House,Some Experience,Low,38,True,True,Intermediate,Healthy,1500,Standard
+SP0493,Daisy,Cat,Domestic Longhair,39,Medium,Male,Medium,Independent,House,Beginner,Low,10,True,True,Not Trained,Healthy,1500,Standard
+SP0494,Simba,Cat,Domestic Shorthair,172,Medium,Female,High,Curious,House,Some Experience,Medium,31,False,False,Basic,Healthy,0,Standard
+SP0495,Bella,Cat,Persian,179,Small,Male,Medium,Independent,Apartment,Beginner,Low,57,False,False,Not Trained,Healthy,1500,Standard
+SP0496,Coco,Dog,German Shepherd,144,Small,Female,Low,Calm,House,Beginner,Low,94,False,True,Basic,Healthy,1500,Standard
+SP0497,Daisy,Cat,Persian,47,Small,Female,Low,Playful,House,Experienced,High,11,True,False,Basic,Healthy,1500,Higher
+SP0499,Luna,Cat,Siamese,13,Small,Male,High,Calm,Apartment,Beginner,High,13,False,True,Basic,Healthy,2500,Standard
