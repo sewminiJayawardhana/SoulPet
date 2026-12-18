@@ -11,6 +11,7 @@ import { ReportsModule } from './reports/reports.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
+import { MlModule } from './ml/ml.module.js';
 
 @Module({
   imports: [
@@ -40,7 +41,7 @@ import { AuthModule } from './auth/auth.module.js';
         synchronize: true,
       }),
     }),
-      UsersModule,  PetsModule, AdoptionsModule,  FavoritesModule,ReportsModule, AuthModule,
+      UsersModule,  PetsModule, AdoptionsModule,  FavoritesModule,ReportsModule, AuthModule, MlModule,
   ],
 
   controllers: [AppController],
