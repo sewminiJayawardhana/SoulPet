@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
 
 import { MlService } from './ml.service.js';
+import { MlController } from './ml.controller.js';
 
 @Module({
   imports: [
@@ -13,5 +14,6 @@ import { MlService } from './ml.service.js';
   ],
   providers: [MlService],
   exports: [MlService],
+  controllers: [MlController],
 })
 export class MlModule {}
